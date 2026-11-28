@@ -9,6 +9,7 @@ Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada juga
 
 ## Pendiente
 
+- **Estadísticas automáticas desde FESABAL** (idea del dueño): que la web llame a los datos al cargar, sin números fijos. Falta la URL de la petición que usa el widget de Sportradar (F12 → Network → Fetch/XHR en la página de estadísticas del equipo). Si tiene CORS, se llama directo; si no, función serverless en Vercel. Alternativa: iframe del widget oficial. Ya existen `scripts/fesabal-parse.mjs` y `scripts/actualizar.mjs` (lector probado con un archivo guardado, sin conectar a la web).
 1. **Faltan jugadoras del roster:** Brandon las va mandando (captura de estadísticas de FESABAL, con foto si tiene). Agregar cada una en `assets/js/jugadoras.js`.
 2. **Fotos:** Génesis (#14), Natalia (#11) y María (#17) no tienen foto aún (la tarjeta muestra sus iniciales). Las demás usan la foto oficial de FESABAL con fondo transparente, que es pequeña (400 px); con fotos de acción más grandes se vería mejor (`accion: "assets/fotos/...jpg"` + `modo: "foto"`, máx. 720–900 px de ancho).
 3. **Roles y posiciones:** nadie tiene `rol` (ej. "Capitana") ni posición todavía; confirmar con el club.
