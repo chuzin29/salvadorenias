@@ -23,7 +23,8 @@ Brandon manda una captura de la tabla de estadísticas del equipo en FESABAL (LD
 2. Actualizar `stats` en `assets/js/jugadoras.js`: `pj` = J, `pts` = PTS, `ppp` = PPJ, `rpp` = RPJ (rebotes por juego), `app` = APJ, `rop` = RPJ de robadas (segundo RPJ, después de REC), `tl` = TL%.
 3. Revisar que las frases de las tarjetas siguen siendo ciertas (por ejemplo «máxima anotadora» o «líder en asistencias»): si cambió quién lidera, cambiar la frase. No inventar datos; si una cifra no se ve, dejarla como está o `null` y avisar.
 4. Si cambia el nombre de la temporada, actualizar `temporada` en `EQUIPO`.
-5. Subir el `?v=` de `jugadoras.js` en `index.html`, agregar la entrada al registro de cambios y hacer commit como chuzin29.
+5. **Jugadora de la semana (MVP):** para cada juego nuevo, restar la tabla anterior a la nueva (Ef, PTS, REB, AST, REC de cada jugadora). MVP = mayor eficiencia (Ef) del juego; desempate, más puntos del juego. Agregar un objeto a `window.SEMANAS` en `jugadoras.js` (`juego`, `mvp` = número, `linea` {pts, reb, ast, rec, ef}, `podio` top 3 con {num, ef}; `rival` es opcional y solo si Brandon lo dice). Guardar siempre la tabla anterior (los totales actuales de `jugadoras.js`) ANTES de actualizarla. Sin datos en `SEMANAS` la sección no aparece.
+6. Subir el `?v=` de `jugadoras.js` en `index.html`, agregar la entrada al registro de cambios y hacer commit como chuzin29.
 
 ## Cómo llenar las tarjetas
 
@@ -50,6 +51,9 @@ python3 -m http.server 8000
 ```
 
 ## Cambios (registro)
+
+### 28/11/2026 (6) · Jugadora de la semana
+- Nueva sección «La jugadora de la semana» (MVP del juego por eficiencia) con su tarjeta, números del partido y podio top 3. Código: `assets/js/semana.js`, datos: `window.SEMANAS`. Primer MVP: Ruth Elías (juego 7: 16 pts, 3 reb, 3 ast, 3 rec, Ef 12). Los juegos anteriores no se pueden calcular (no hay tablas previas).
 
 ### 28/11/2026 (5) · Estadísticas actualizadas (7 juegos)
 - Actualizadas con la pestaña «Totales» de FESABAL (Isabella, Camila, Sofía, Ruth, Génesis y Mariana con 7 juegos; Natalia y Rut con 6; María sin cambios con 5). Frases ajustadas (Ruth 9.86 pts por juego; Camila 1.57 asistencias, empatada con Ruth).
