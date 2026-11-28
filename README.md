@@ -15,6 +15,16 @@ Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada juga
 4. **Frase del equipo y Instagram:** no se inventó ningún lema ni enlace; el botón de Instagram se quitó hasta tener la cuenta. La tarjeta dice «U16 Femenino» donde Capitalinas tiene su lema.
 5. Probar en teléfonos reales (Android e iPhone).
 
+## Actualizar después de cada juego
+
+Brandon manda una captura de la tabla de estadísticas del equipo en FESABAL (LDU16F, temporada en curso). Pasos:
+
+1. Leer la fila de cada jugadora por su número (el número identifica a la jugadora; no mezclar con otras temporadas como Apertura).
+2. Actualizar `stats` en `assets/js/jugadoras.js`: `pj` = J, `pts` = PTS, `ppp` = PPJ, `rpp` = RPJ (rebotes por juego), `app` = APJ, `rop` = RPJ de robadas (segundo RPJ, después de REC), `tl` = TL%.
+3. Revisar que las frases de las tarjetas siguen siendo ciertas (por ejemplo «máxima anotadora» o «líder en asistencias»): si cambió quién lidera, cambiar la frase. No inventar datos; si una cifra no se ve, dejarla como está o `null` y avisar.
+4. Si cambia el nombre de la temporada, actualizar `temporada` en `EQUIPO`.
+5. Subir el `?v=` de `jugadoras.js` en `index.html`, agregar la entrada al registro de cambios y hacer commit como chuzin29.
+
 ## Cómo llenar las tarjetas
 
 Edita solo `assets/js/jugadoras.js`. Campos: `nombre`, `apellido`, `numero`, `posicion`, `foto` (PNG con fondo transparente), `accion` + `modo: "foto"` (foto de acción completa), `enc` (encuadre), `rol`, `frase` y `stats` (`pj`, `pts`, `ppp`, `rpp` rebotes/juego, `app` asistencias/juego, `rop` robadas/juego, `tl` TL%). En FESABAL: PPJ = puntos por juego, el primer RPJ (después de REB) = rebotes por juego, APJ = asistencias por juego, el segundo RPJ (después de REC) = robadas por juego. Lo que quede en `null` se muestra como «—». Usa solo fotos con permiso de la jugadora y de sus padres o tutoras.
