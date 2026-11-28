@@ -51,6 +51,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 28/11/2026 (2) · Perfil individual
+- «Ver perfil» en el visor: pantalla de cada jugadora con anillos, radar contra el promedio del equipo, su lugar en el equipo, comparación Apertura → Clausura (solo jugadoras que jugaron ambas con Salvadoreñas; Natalia jugó la Apertura con otro equipo y no se muestra) y estatura. Enlace directo `#perfil-<número>`. No se pusieron fechas de nacimiento ni edades.
+
 ### 28/11/2026 · Primera versión (Brandon, con Claude)
 - Página creada a partir del diseño de Capitalinas BC con los colores del escudo de Salvadoreñas (rosa y negro).
 - 9 jugadoras con estadísticas del LDU16F Clausura 2026; 6 con foto oficial de FESABAL.
