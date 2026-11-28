@@ -89,10 +89,11 @@
   var LEAD = [["ppp", "Anotación", "pts por juego"], ["rpp", "Rebotes", "por juego"], ["app", "Asistencias", "por juego"], ["rop", "Robadas", "por juego"]];
   $("#bento").innerHTML = LEAD.map(function (l, k) {
     var bi = 0; J.forEach(function (j, i) { if ((j.stats[l[0]] || 0) > (J[bi].stats[l[0]] || 0)) bi = i; });
-    var j = J[bi], val = j.stats[l[0]] || 0;
-    return '<div class="tile rv" style="--d:' + (k * 0.08) + 's"><small>' + l[1] + "</small>" +
+    var top = J[bi].stats[l[0]] || 0, tied = J.filter(function (q) { return (q.stats[l[0]] || 0) === top; });
+    var j = J[bi], val = top, tie = tied.length > 1;
+    return '<div class="tile rv" style="--d:' + (k * 0.08) + 's"><small>' + l[1] + (tie ? " · empate" : "") + "</small>" +
       (j.foto ? '<img class="big-ph" src="' + esc(j.accion || j.foto) + '" alt="" loading="lazy" draggable="false">' : "") +
-      '<div><b data-to="' + val + '" data-dec="' + (String(val).split(".")[1] || "").length + '">0</b><p>' + esc(j.nombre + " " + j.apellido) + '</p><span class="muted small">' + l[2] + "</span></div></div>";
+      '<div><b data-to="' + val + '" data-dec="' + (String(val).split(".")[1] || "").length + '">0</b><p>' + tied.map(function (q) { return esc(q.nombre + " " + q.apellido); }).join(" y ") + '</p><span class="muted small">' + l[2] + "</span></div></div>";
   }).join("");
   $("#bento").addEventListener("pointermove", function (e) {
     var t = e.target.closest(".tile"); if (!t) return; var r = t.getBoundingClientRect();
