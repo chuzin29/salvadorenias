@@ -51,6 +51,10 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 28/11/2026 (5) · Estadísticas actualizadas (7 juegos)
+- Actualizadas con la pestaña «Totales» de FESABAL (Isabella, Camila, Sofía, Ruth, Génesis y Mariana con 7 juegos; Natalia y Rut con 6; María sin cambios con 5). Frases ajustadas (Ruth 9.86 pts por juego; Camila 1.57 asistencias, empatada con Ruth).
+- Pendiente: TL% quedó del juego anterior y se quitó «Tiros de campo» (no vienen en «Totales»): falta la pestaña «Estadísticas de tiros».
+
 ### 28/11/2026 (4) · Datos extra completos
 - Perfiles con triples, eficiencia, +/- y pérdidas de la tabla del equipo en FESABAL (Clausura 2026). Campos `ext`: `tri`, `ef`, `pm`, `per`.
 
