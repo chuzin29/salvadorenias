@@ -51,6 +51,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 28/11/2026 (4) · Datos extra completos
+- Perfiles con triples, eficiencia, +/- y pérdidas de la tabla del equipo en FESABAL (Clausura 2026). Campos `ext`: `tri`, `ef`, `pm`, `per`.
+
 ### 28/11/2026 (2) · Perfil individual
 - «Ver perfil» en el visor: pantalla de cada jugadora con anillos, radar contra el promedio del equipo, su lugar en el equipo, datos extra y estatura. Enlace directo `#perfil-<número>`. Solo se usa la temporada Clausura 2026 (nada de Apertura) y solo datos de Salvadoreñas. No se pusieron fechas de nacimiento ni edades.
 
