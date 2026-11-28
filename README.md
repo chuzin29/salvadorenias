@@ -52,7 +52,7 @@ python3 -m http.server 8000
 ## Cambios (registro)
 
 ### 28/11/2026 (2) · Perfil individual
-- «Ver perfil» en el visor: pantalla de cada jugadora con anillos, radar contra el promedio del equipo, su lugar en el equipo, comparación Apertura → Clausura (solo jugadoras que jugaron ambas con Salvadoreñas; Natalia jugó la Apertura con otro equipo y no se muestra) y estatura. Enlace directo `#perfil-<número>`. No se pusieron fechas de nacimiento ni edades.
+- «Ver perfil» en el visor: pantalla de cada jugadora con anillos, radar contra el promedio del equipo, su lugar en el equipo, datos extra y estatura. Enlace directo `#perfil-<número>`. Solo se usa la temporada Clausura 2026 (nada de Apertura) y solo datos de Salvadoreñas. No se pusieron fechas de nacimiento ni edades.
 
 ### 28/11/2026 · Primera versión (Brandon, con Claude)
 - Página creada a partir del diseño de Capitalinas BC con los colores del escudo de Salvadoreñas (rosa y negro).

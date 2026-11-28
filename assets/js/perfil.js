@@ -49,14 +49,6 @@
       return '<li class="pf-row" style="--i:' + i + '"><span class="pf-rl">' + m.t + '</span><span class="pf-bar"><i style="--w:' + w.toFixed(3) + '"></i></span><b>' + fmt(v) + (m.u || "") + '</b><em class="' + (r === 1 ? "top" : "") + '">' + (r ? ordinal(r) : "—") + "</em></li>";
     }).join("");
   }
-  function season(j) {
-    if (!j.ap) return "";
-    var d = M.map(function (m, i) {
-      var a = j.ap[m.k], c = j.stats[m.k], mx = Math.max(a || 0, c || 0, 0.001), diff = (c || 0) - (a || 0);
-      return '<li class="pf-s" style="--i:' + i + '"><span class="pf-rl">' + m.t + '</span><span class="pf-duo"><i class="a" style="--w:' + ((a || 0) / mx).toFixed(3) + '"></i><i class="c" style="--w:' + ((c || 0) / mx).toFixed(3) + '"></i></span><b>' + fmt(a) + ' <small>→</small> ' + fmt(c) + (m.u || "") + '</b><em class="' + (diff >= 0 ? "up" : "dn") + '">' + svg(diff >= 0 ? "up" : "down") + "</em></li>";
-    }).join("");
-    return '<section class="pf-sec pf-card-s" style="--k:7"><h3>De Apertura a Clausura</h3><p class="pf-note"><span class="dot a"></span>Apertura 2026 <span class="dot c"></span>Clausura 2026</p><ul class="pf-list">' + d + "</ul></section>";
-  }
   function facts(j) {
     var s = j.stats, e = j.ext || {}, f = [["Partidos jugados", s.pj], ["Puntos totales", s.pts]];
     if (e.mpj) f.push(["Minutos por juego", e.mpj]); if (e.tce != null) f.push(["Tiros de campo", fmt(e.tce) + "%"]);
@@ -77,7 +69,7 @@
       '<section class="pf-rings">' + M.slice(0, 4).map(function (m, i) { return ring(m, j, 5 + i); }).join("") + "</section>" +
       '<section class="pf-two"><div class="pf-sec pf-card-s" style="--k:6"><h3>Contra el promedio del equipo</h3>' + radar(j) + '<p class="pf-note"><span class="dot c"></span>' + esc(j.nombre) + ' <span class="dot t"></span>Promedio del equipo</p></div>' +
       '<div class="pf-sec pf-card-s" style="--k:7"><h3>Su lugar en el equipo</h3><ul class="pf-list">' + rows(j) + '</ul><p class="pf-note">Comparado con las ' + J.length + " jugadoras de la página.</p></div></section>" +
-      season(j) + facts(j);
+      facts(j);
     var c = $(".pf-card", body); kit.mount(c, j, cur); c.addEventListener("click", function () { c.classList.add("flipping"); c.classList.toggle("flip"); clearTimeout(c._ft); c._ft = setTimeout(function () { c.classList.remove("flipping"); }, 900); });
     $("#pfScroll").scrollTop = 0;
     pf.classList.remove("go"); void pf.offsetWidth; pf.classList.add("go");
