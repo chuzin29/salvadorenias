@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Salvadoreñas BC · U16 Femenino</title>
+<meta name="description" content="Las jugadoras de Salvadoreñas BC U16 en la Liga de Desarrollo de FESABAL: tarjetas coleccionables, estadísticas y mucho orgullo.">
+<meta name="theme-color" content="#000000">
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try { if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) d.classList.add('lite'); } catch (e) {}
+  try {
+    var s = localStorage.getItem('cap.theme');
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    d.setAttribute('data-theme', dark ? 'dark' : 'light');
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Great+Vibes&family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317070c'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23d6227e' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css?v=26">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="sym" x="-4%" y="-20%" width="108%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="1" seed="3" result="n"><animate attributeName="baseFrequency" dur="8s" values=".012 .03;.02 .05;.012 .03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter></svg>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="intro" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="ball" id="ball" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5 4.5c3.5 3.5 3.5 11.5 0 15M19 4.5c-3.5 3.5-3.5 11.5 0 15"/></svg></div>
+
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="#inicio" aria-label="Salvadoreñas BC, inicio"><img class="brand-mark" src="assets/logo.png" alt=""><span class="brand-text">Salvadoreñas</span></a>
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="nav-link" href="#lideres">Líderes</a>
+    <a class="nav-link" href="#jugadoras">Tarjetas</a>
+    <a class="nav-link" href="#equipo">Equipo</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+</div></header>
+
+<main id="main">
+  <section id="inicio" class="hero">
+    <div class="blobs" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+    <div class="wrap hero-in">
+      <span class="eyebrow rv">U16 Femenino · Liga de Desarrollo FESABAL</span>
+      <h1 class="rv" style="--d:.08s">Ellas son<br><span class="sym">Salvadoreñas.</span></h1>
+      <p class="lead rv" style="--d:.16s">Una tarjeta coleccionable para cada jugadora, porque cada una es especial. Toca una tarjeta para verla de cerca.</p>
+      <div class="hero-actions rv" style="--d:.24s">
+        <span class="stretch" data-variant="primary" data-symbiote="130"><svg class="stretch-stage" aria-hidden="true"></svg><a class="stretch-btn" href="#jugadoras">Ver las tarjetas</a></span>
+        <a class="link-more" href="#lideres">Ver líderes <span aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
+      </div>
+      <div class="hero-stage rv" style="--d:.32s"><div class="float"><article class="card hero-card" id="heroCard" tabindex="0"></article></div></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-in" id="marquee"></div></div>
+  <div class="marquee2" aria-hidden="true"><div class="m2-in"><span>U16 Femenino</span><span>Clausura 2026</span><span>Liga de Desarrollo</span><span>FESABAL</span><span>Salvadoreñas BC</span><span>U16 Femenino</span><span>Clausura 2026</span><span>Liga de Desarrollo</span><span>FESABAL</span><span>Salvadoreñas BC</span></div></div>
+
+  <section class="wrap numbers" aria-label="Números del equipo">
+    <div class="num-tile rv"><b id="nJug">0</b><span>jugadoras</span></div>
+    <div class="num-tile rv" style="--d:.08s"><b id="nPts">0</b><span>puntos del equipo</span></div>
+    <div class="num-tile rv" style="--d:.16s"><b>U16</b><span>categoría</span></div>
+  </section>
+
+  <section id="lideres" class="wrap block">
+    <span class="eyebrow rv" id="temp1">Clausura 2026</span>
+    <h2 class="rv">Las que mandan en la cancha.</h2>
+    <div class="bento" id="bento"></div>
+  </section>
+
+  <section id="jugadoras" class="wrap block">
+    <span class="eyebrow rv">Colección</span>
+    <h2 class="rv">Las tarjetas.</h2>
+    <p class="lead rv">Toca una tarjeta para abrirla. Dentro, tócala otra vez para ver sus estadísticas.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="equipo" class="wrap block about">
+    <img class="about-logo rv" src="assets/logo.png" alt="Escudo de Salvadoreñas BC" width="120" height="120">
+    <h2 class="rv" style="--d:.08s">Juventud, pasión y talento.</h2>
+    <p class="lead rv" style="--d:.16s">Salvadoreñas Basketball Club es un equipo de baloncesto femenino de El Salvador. Esta página es un regalo para sus jugadoras: un recuerdo de lo que juegan, lo que entrenan y lo que sueñan.</p>
+    <div class="about-actions rv" style="--d:.24s">
+      <a class="pill ghost" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Volver arriba</a>
+    </div>
+    <p class="muted small rv">Las estadísticas son de la página oficial de FESABAL (LDU16F Clausura 2026). Esta página no es oficial de FESABAL ni del club.</p>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap foot-in"><img src="assets/logo.png" alt="" width="36" height="36"><p>Hecha con cariño para Salvadoreñas BC</p></div><p class="credit">creada por <a href="https://github.com/chuzin29" target="_blank" rel="noopener">chuzin29</a></p></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Tarjeta de jugadora">
+  <button class="lb-x" id="lbClose" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lb-stage"><article class="card lb-card" id="lbCard" tabindex="0"></article></div>
+  <div class="lb-bar">
+    <button class="lb-nav" id="lbPrev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="lb-hint">Toca la tarjeta para voltearla</span>
+    <button class="lb-nav" id="lbNext" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+<script>setTimeout(function(){var i=document.querySelector(".intro");if(i)i.remove();},2600);addEventListener("pointerdown",function(){var i=document.querySelector(".intro");if(i)i.remove();},{once:true});</script>
+<script src="assets/js/symbiote.js?v=1"></script>
+<script src="assets/js/jugadoras.js?v=8"></script>
+<script src="assets/js/app.js?v=20"></script>
+</body>
+</html>

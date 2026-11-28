@@ -1,0 +1,47 @@
+# Salvadoreñas BC · U16 Femenino
+
+Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada jugadora de Salvadoreñas BC (Liga de Desarrollo FESABAL, El Salvador). HTML, CSS y JS sin dependencias ni build. Es la misma página que [Capitalinas BC](https://github.com/chuzin29/capitalinas) con otros colores (rosa y negro, del escudo del club) y otras jugadoras.
+
+## Estado actual (28/11/2026)
+
+- Hecho: portada, cinta de nombres, números del equipo, líderes, tarjetas con 3D (puntero y giroscopio), visor con giro para ver estadísticas, modo ligero para iPhone/iPad, escudo real del club.
+- Jugadoras cargadas (9): Mariana Barrientos #0, Ruth Elías #7, Natalia Alvarado #11, Génesis Menjívar #14, María Rebollo #17, Camila Padilla #20, Isabella Solórzano #22, Sofía Solórzano #28, Rut Ayala #33. Estadísticas reales del LDU16F Clausura 2026 de FESABAL (de las capturas que mandó Brandon). No inventar datos.
+
+## Pendiente
+
+1. **Faltan jugadoras del roster:** Brandon las va mandando (captura de estadísticas de FESABAL, con foto si tiene). Agregar cada una en `assets/js/jugadoras.js`.
+2. **Fotos:** Génesis (#14), Natalia (#11) y María (#17) no tienen foto aún (la tarjeta muestra sus iniciales). Las demás usan la foto oficial de FESABAL con fondo transparente, que es pequeña (400 px); con fotos de acción más grandes se vería mejor (`accion: "assets/fotos/...jpg"` + `modo: "foto"`, máx. 720–900 px de ancho).
+3. **Roles y posiciones:** nadie tiene `rol` (ej. "Capitana") ni posición todavía; confirmar con el club.
+4. **Frase del equipo y Instagram:** no se inventó ningún lema ni enlace; el botón de Instagram se quitó hasta tener la cuenta. La tarjeta dice «U16 Femenino» donde Capitalinas tiene su lema.
+5. Probar en teléfonos reales (Android e iPhone).
+
+## Cómo llenar las tarjetas
+
+Edita solo `assets/js/jugadoras.js`. Campos: `nombre`, `apellido`, `numero`, `posicion`, `foto` (PNG con fondo transparente), `accion` + `modo: "foto"` (foto de acción completa), `enc` (encuadre), `rol`, `frase` y `stats` (`pj`, `pts`, `ppp`, `rpp` rebotes/juego, `app` asistencias/juego, `rop` robadas/juego, `tl` TL%). En FESABAL: PPJ = puntos por juego, el primer RPJ (después de REB) = rebotes por juego, APJ = asistencias por juego, el segundo RPJ (después de REC) = robadas por juego. Lo que quede en `null` se muestra como «—». Usa solo fotos con permiso de la jugadora y de sus padres o tutoras.
+
+## Reglas del proyecto (si otra persona o otro Claude sigue el trabajo)
+
+- Contenido en español, sin emojis (solo SVG). No poner créditos de «Claude» ni de dónde se basa el diseño en la página (solo el crédito discreto «creada por chuzin29»).
+- Cada cambio: subir el número `?v=N` de los `<script>` y `<link>` modificados en `index.html` y agregar una entrada arriba de «Cambios (registro)» en el mismo commit.
+- Commits como el dueño: `git -c user.name=chuzin29 -c user.email=chuzin29@users.noreply.github.com commit ...` y `git -c push.negotiate=true push origin main`.
+- Paleta: rosa del escudo, negro y rosa claro. Titulares Barlow Condensed cursiva, texto Instrument Sans, firma en Great Vibes.
+
+## Lecciones técnicas (vienen del proyecto de Capitalinas)
+
+- **iPhone/Safari se recarga si se gasta mucha memoria:** fotos pequeñas, nada de filtros SVG pesados, y `html.lite` (se activa con user agent de iPhone/iPad) que quita desenfoques, 3D de la lista y efecto líquido del título.
+- **`prefers-reduced-motion`:** muchos Android lo traen activado; nada necesario para ver la página debe depender de una animación (la cortina de entrada se oculta con ese ajuste).
+- 3D de la tarjeta: `perspective` en la propia `.card`, capas con `translateZ`, fondo dentro de `.bgc`.
+- El movimiento automático y el dedo escriben las mismas variables CSS; el bucle no toca una tarjeta con `touch-on` o `flipping`; `ease` suaviza el inicio y el final del toque.
+
+## Probar en local
+
+```
+python3 -m http.server 8000
+```
+
+## Cambios (registro)
+
+### 28/11/2026 · Primera versión (Brandon, con Claude)
+- Página creada a partir del diseño de Capitalinas BC con los colores del escudo de Salvadoreñas (rosa y negro).
+- 9 jugadoras con estadísticas del LDU16F Clausura 2026; 6 con foto oficial de FESABAL.
+- Pendiente: resto del roster, fotos de Génesis, Natalia y María, roles, posiciones.
