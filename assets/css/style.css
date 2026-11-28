@@ -485,6 +485,40 @@ h1, h2 { font-family: var(--font-disp); font-style: italic; font-weight: 900; te
 .lite .pf-bg { display: none; } .lite .pf-btn { background: hsl(var(--background)); }
 .lite .pf-card .face { transform-style: preserve-3d; } .lite .pf-card .txt > *, .lite .pf-card .logo-tl { transform: translateZ(10cqw) !important; } .lite .pf-card .bign { transform: translateZ(22cqw) !important; }
 
+/* ====== Jugadora de la semana ====== */
+.mvp-tabs { display: flex; gap: 8px; margin: 18px 0 4px; overflow-x: auto; }
+.mvp-tabs button { font: inherit; font-weight: 600; font-size: .88rem; padding: 8px 16px; border-radius: 999px; border: 1px solid hsl(var(--line)); background: transparent; color: inherit; cursor: pointer; }
+.mvp-tabs button[aria-selected="true"] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: transparent; }
+.mvp { display: grid; gap: 28px; justify-items: center; margin-top: 26px; padding: 28px 18px; border-radius: var(--r-lg); background: hsl(var(--background) / .5); border: 1px solid hsl(var(--line)); position: relative; overflow: hidden; }
+.mvp::before { content: ""; position: absolute; inset: 0; background: radial-gradient(520px 320px at 50% 0%, hsl(var(--primary) / .22), transparent 70%); pointer-events: none; }
+.mvp > * { position: relative; }
+.mvp-card { position: relative; width: min(66vw, 270px); }
+.mvp-c { width: 100%; cursor: pointer; }
+.mvp-ring { position: absolute; inset: -14%; z-index: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent, hsl(var(--primary) / .55), transparent 40%, hsl(var(--aura) / .45), transparent 80%); animation: mvpSpin 9s linear infinite; opacity: .8; pointer-events: none; }
+@keyframes mvpSpin { to { transform: rotate(360deg); } }
+.mvp-card .card { position: relative; z-index: 1; }
+.mvp-crown { position: absolute; z-index: 3; left: 50%; top: -26px; transform: translateX(-50%); font-size: 2.2rem; color: hsl(var(--primary)); filter: drop-shadow(0 4px 10px hsl(var(--primary) / .7)); animation: crownBob 2.6s ease-in-out infinite; pointer-events: none; }
+@keyframes crownBob { 50% { transform: translate(-50%, -6px) rotate(-4deg); } }
+.mvp-info { display: grid; gap: 14px; justify-items: center; text-align: center; width: 100%; max-width: 30rem; }
+.mvp-tag { margin: 0; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: .9rem; padding: 7px 14px; border-radius: 999px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.mvp-name { margin: 0; font-family: var(--font-disp); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 11vw, 4.6rem); line-height: .9; }
+.mvp-name em { font-style: italic; color: transparent; -webkit-text-stroke: 1.5px hsl(var(--primary)); }
+.mvp-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+.mvp-stats li { display: grid; gap: 2px; padding: 12px 4px; border-radius: 16px; border: 1px solid hsl(var(--line)); background: hsl(var(--background) / .55); }
+.mvp-stats b { font-family: var(--font-disp); font-style: italic; font-weight: 900; font-size: 2rem; line-height: 1; } .mvp-stats span { font-size: .7rem; color: hsl(var(--muted-foreground)); }
+.mvp-ef { margin: 0; color: hsl(var(--muted-foreground)); } .mvp-ef b { color: hsl(var(--primary)); font-size: 1.3rem; font-family: var(--font-disp); font-style: italic; font-weight: 900; }
+.mvp-pod { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: 100%; }
+.mvp-pod li { display: grid; grid-template-columns: 8.5em 1fr auto; gap: 10px; align-items: center; text-align: left; font-size: .88rem; }
+.mvp-pod i { height: 8px; border-radius: 8px; background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--aura))); transform: scaleX(var(--w)); transform-origin: 0 50%; }
+.mvp-pod span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mvp.go .mvp-card { animation: mvpIn .9s var(--spring) backwards; }
+.mvp.go .mvp-info > * { animation: pfUp .7s var(--spring) backwards; }
+.mvp.go .mvp-info > :nth-child(2) { animation-delay: .1s; } .mvp.go .mvp-info > :nth-child(3) { animation-delay: .2s; } .mvp.go .mvp-info > :nth-child(4) { animation-delay: .3s; } .mvp.go .mvp-info > :nth-child(5) { animation-delay: .4s; }
+.mvp.go .mvp-pod i { animation: barIn 1s var(--ease) backwards; animation-delay: calc(.5s + var(--k) * .1s); }
+@keyframes mvpIn { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(.85) rotate(-4deg); } }
+@media (min-width: 860px) { .mvp { grid-template-columns: auto 1fr; justify-items: start; gap: 56px; padding: 40px; align-items: center; } .mvp-info { justify-items: start; text-align: left; } .mvp-card { width: 290px; } }
+.lite .mvp-ring, .lite .mvp-crown { animation: none; }
+
 .hero h1 .sym { font-size: .8em; }
 .tr, .bl { letter-spacing: .18em; }
 .hero h1 .sym { font-size: .68em; }

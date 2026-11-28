@@ -41,3 +41,10 @@ window.JUGADORAS = [
     frase: "Su esfuerzo en cada juego suma para todo el equipo.",
     stats: { pj: 6, pts: 4, ppp: 0.67, rpp: 0.83, app: 0.33, rop: 0, tl: 0 } }
 ];
+
+/* Jugadora de la semana (MVP de cada juego).
+   MVP = mayor eficiencia (Ef de FESABAL) del juego = Ef de la tabla nueva − Ef de la tabla anterior; desempate: más puntos del juego.
+   Cada juego: { juego, rival (opcional), mvp: número, linea: {pts, reb, ast, rec, ef}, podio: [{num, ef}, ...] (top 3) }. */
+window.SEMANAS = [
+  { juego: 7, mvp: 7, linea: { pts: 16, reb: 3, ast: 3, rec: 3, ef: 12 }, podio: [{ num: 7, ef: 12 }, { num: 22, ef: 11 }, { num: 28, ef: 10 }] }
+];
