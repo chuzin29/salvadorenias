@@ -92,7 +92,7 @@
     var top = J[bi].stats[l[0]] || 0, tied = J.filter(function (q) { return (q.stats[l[0]] || 0) === top; });
     var j = J[bi], val = top, tie = tied.length > 1;
     return '<div class="tile rv" style="--d:' + (k * 0.08) + 's"><small>' + l[1] + (tie ? " · empate" : "") + "</small>" +
-      (j.foto ? '<img class="big-ph" src="' + esc(j.accion || j.foto) + '" alt="" loading="lazy" draggable="false">' : "") +
+      tied.filter(function (q) { return q.foto; }).slice(0, 2).map(function (q, n) { return '<img class="big-ph' + (tie ? " t" + n : "") + '" src="' + esc(q.accion || q.foto) + '" alt="" loading="lazy" draggable="false">'; }).join("") +
       '<div><b data-to="' + val + '" data-dec="' + (String(val).split(".")[1] || "").length + '">0</b><p>' + tied.map(function (q) { return esc(q.nombre + " " + q.apellido); }).join(" y ") + '</p><span class="muted small">' + l[2] + "</span></div></div>";
   }).join("");
   $("#bento").addEventListener("pointermove", function (e) {
