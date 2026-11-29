@@ -77,6 +77,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 29/11/2026 · Corona de 4 picos
+- La corona de MVP ahora tiene 4 picos.
+
 ### 29/11/2026 · Corona más sencilla
 - Corona de 3 puntas, más pequeña, y balón más grande.
 

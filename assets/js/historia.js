@@ -62,8 +62,8 @@
   /* Corona sencilla sobre un balón (dibujo de 100×112); alto = h */
   function corona(c, cx, y, h, color, lineas) {
     var k = h / 104; c.save(); c.translate(cx - 50 * k, y - 7 * k); c.scale(k, k); c.fillStyle = color;
-    [[29, 18], [50, 10], [71, 18]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 5, 0, 7); c.fill(); });
-    c.fill(new Path2D("M35 37L30 22L42 28L50 15L58 28L70 22L65 37Q50 33 35 37Z")); c.translate(50, 76); c.scale(34 / 26, 34 / 26); c.translate(-50, -85); c.beginPath(); c.arc(50, 85, 26, 0, 7); c.fill();
+    [[27, 19], [42, 12], [58, 12], [73, 19]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 5, 0, 7); c.fill(); });
+    c.fill(new Path2D("M35 37L28 22L39 28L42 16L50 28L58 16L61 28L72 22L65 37Q50 33 35 37Z")); c.translate(50, 76); c.scale(34 / 26, 34 / 26); c.translate(-50, -85); c.beginPath(); c.arc(50, 85, 26, 0, 7); c.fill();
     c.shadowBlur = 0; c.strokeStyle = lineas; c.lineWidth = 2.2; c.lineCap = "round"; c.stroke(new Path2D("M24.5 79Q38 83 50 74T72.500 70M24.200 87Q50 93 75.800 84M41 61Q31 82 44 108M31 102Q50 91 68 104")); c.restore();
   }
   function distintivo(c, W, y, tx) {
