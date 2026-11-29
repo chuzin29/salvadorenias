@@ -4,7 +4,7 @@
   var J = window.JUGADORAS || [], EQ = window.EQUIPO || {};
   var bar = document.querySelector(".pf-tools"), share = document.getElementById("pfShare");
   if (!bar || !share) return;
-  var css = function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
+  var css = function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }, ON = function () { return css("--on-accent") || "#fff"; };
   var hsl = function (v, a, dl) { var p = css(v).replace(/%/g, "").split(/\s+/).map(parseFloat); return "hsla(" + p[0] + "," + p[1] + "%," + Math.max(0, Math.min(100, p[2] + (dl || 0))) + "%," + (a == null ? 1 : a) + ")"; };
   var hue = function () { return parseFloat(css("--primary")); };
   function img(src) { return new Promise(function (ok) { if (!src) return ok(null); var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
@@ -49,7 +49,7 @@
     /* nombre y número */
     c.textAlign = "left"; var by = Y + CH - 470;
     if (num) { c.font = "italic 900 300px " + DISP; var ng = c.createLinearGradient(0, by - 250, 0, by); ng.addColorStop(0, hsl("--accent", 1, 16)); ng.addColorStop(1, hsl("--accent", 1, -10)); c.save(); c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 30; c.lineWidth = 9; c.strokeStyle = "rgba(255,255,255,.95)"; c.strokeText(num, X + 52, by); c.fillStyle = ng; c.fillText(num, X + 52, by); c.restore(); }
-    if (j.rol) { c.font = "800 30px " + UI; var rw = c.measureText(j.rol.toUpperCase()).width + 44, rx = X + CW - 52 - rw; rr(c, rx, by - 86, rw, 54, 27); c.fillStyle = hsl("--accent", 1, -4); c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(j.rol.toUpperCase(), rx + rw / 2, by - 48); c.textAlign = "left"; }
+    if (j.rol) { c.font = "800 30px " + UI; var rw = c.measureText(j.rol.toUpperCase()).width + 44, rx = X + CW - 52 - rw; rr(c, rx, by - 86, rw, 54, 27); c.fillStyle = hsl("--accent", 1, -4); c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(j.rol.toUpperCase(), rx + rw / 2, by - 48); c.textAlign = "left"; }
     c.fillStyle = "#fff"; c.font = "italic 600 90px Georgia,'Times New Roman',serif"; c.fillText(j.nombre, X + 52, by + 104);
     var fz = 176; c.font = "italic 900 " + fz + "px " + DISP; while (c.measureText(ap).width > CW - 104 && fz > 60) { fz -= 6; c.font = "italic 900 " + fz + "px " + DISP; }
     c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 36; c.fillText(ap, X + 52, by + 104 + fz * .86); c.restore();
@@ -58,11 +58,11 @@
     st.forEach(function (q, i) {
       var x = X + 52 + i * (bw + 14), v = j.stats[q[0]], mx = Math.max.apply(null, J.map(function (z) { return z.stats[q[0]] || 0; })), lead = q[0] !== "pj" && v != null && v > 0 && v === mx;
       rr(c, x, sy, bw, 116, 22); var bgs = c.createLinearGradient(x, sy, x, sy + 116); bgs.addColorStop(0, lead ? hsl("--accent", .85) : "rgba(255,255,255,.14)"); bgs.addColorStop(1, lead ? hsl("--accent", .5, -10) : "rgba(255,255,255,.05)"); c.fillStyle = bgs; c.fill();
-      c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 64); c.fillStyle = lead ? "#fff" : hsl("--accent", 1, 10); c.font = "800 26px " + UI; c.fillText(q[1] + (lead ? " ★" : ""), x + bw / 2, sy + 100);
+      c.textAlign = "center"; c.fillStyle = lead ? ON() : "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 64); c.fillStyle = lead ? ON() : hsl("--accent", 1, 10); c.font = "800 26px " + UI; c.fillText(q[1] + (lead ? " ★" : ""), x + bw / 2, sy + 100);
     });
     /* MVP */
-    if (mvp) { var tx = "MVP · JUEGO " + mvp.juego; c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, 190, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(tx, W / 2 + 26, 245);
-      c.fillStyle = "#fff"; c.beginPath(); var cx = mx0 + 48, cy = 232; c.moveTo(cx - 18, cy + 12); c.lineTo(cx - 24, cy - 12); c.lineTo(cx - 9, cy); c.lineTo(cx, cy - 18); c.lineTo(cx + 9, cy); c.lineTo(cx + 24, cy - 12); c.lineTo(cx + 18, cy + 12); c.closePath(); c.fill(); }
+    if (mvp) { var tx = "MVP · JUEGO " + mvp.juego; c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, 190, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, 245);
+      c.fillStyle = ON(); c.beginPath(); var cx = mx0 + 48, cy = 232; c.moveTo(cx - 18, cy + 12); c.lineTo(cx - 24, cy - 12); c.lineTo(cx - 9, cy); c.lineTo(cx, cy - 18); c.lineTo(cx + 9, cy); c.lineTo(cx + 24, cy - 12); c.lineTo(cx + 18, cy + 12); c.closePath(); c.fill(); }
     /* pie */
     c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 74px " + UI; c.fillText("Mira mi tarjeta", W / 2, Y + CH + 130);
     c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText((EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), W / 2, Y + CH + 192);
@@ -74,7 +74,7 @@
   share.parentNode.insertBefore(btn, share);
   function actual() { var m = /^#perfil-(\w+)$/.exec(location.hash); if (!m) return null; return J.filter(function (j) { return String(key(j)) === m[1]; })[0] || null; }
   var st = document.createElement("style");
-  st.textContent = ".hg{position:fixed;inset:0;z-index:900;display:grid;place-items:end center;background:rgba(0,0,0,.6);padding:12px}.hg[hidden]{display:none}.hg-box{width:min(440px,100%);background:hsl(var(--surface));color:hsl(var(--foreground));border:1px solid hsl(var(--line));border-radius:22px;padding:20px 20px 22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}.hg-box h3{margin:0 0 10px;font-size:1.15rem}.hg-box ol{margin:0 0 14px;padding-left:1.2rem;display:grid;gap:6px;font-size:.93rem;color:hsl(var(--muted-foreground))}.hg-row{display:flex;gap:8px}.hg-row input{flex:1;min-width:0;padding:.7rem .8rem;border-radius:12px;border:1px solid hsl(var(--line));background:hsl(var(--elevated));color:inherit;font:inherit;font-size:.85rem}.hg-row button,.hg-ok{padding:.7rem 1rem;border-radius:12px;border:0;background:hsl(var(--accent));color:#fff;font:inherit;font-weight:700;cursor:pointer}.hg-ok{width:100%;margin-top:10px;background:hsl(var(--elevated));color:inherit}";
+  st.textContent = ".hg{position:fixed;inset:0;z-index:900;display:grid;place-items:end center;background:rgba(0,0,0,.6);padding:12px}.hg[hidden]{display:none}.hg-box{width:min(440px,100%);background:hsl(var(--surface));color:hsl(var(--foreground));border:1px solid hsl(var(--line));border-radius:22px;padding:20px 20px 22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}.hg-box h3{margin:0 0 10px;font-size:1.15rem}.hg-box ol{margin:0 0 14px;padding-left:1.2rem;display:grid;gap:6px;font-size:.93rem;color:hsl(var(--muted-foreground))}.hg-row{display:flex;gap:8px}.hg-row input{flex:1;min-width:0;padding:.7rem .8rem;border-radius:12px;border:1px solid hsl(var(--line));background:hsl(var(--elevated));color:inherit;font:inherit;font-size:.85rem}.hg-row button,.hg-ok{padding:.7rem 1rem;border-radius:12px;border:0;background:hsl(var(--accent));color:var(--on-accent,#fff);font:inherit;font-weight:700;cursor:pointer}.hg-ok{width:100%;margin-top:10px;background:hsl(var(--elevated));color:inherit}";
   document.head.appendChild(st);
   var hg = document.createElement("div"); hg.className = "hg"; hg.hidden = true; hg.setAttribute("role", "dialog"); hg.setAttribute("aria-modal", "true"); hg.setAttribute("aria-label", "Subir a historias");
   hg.innerHTML = '<div class="hg-box"><h3>Ahora súbela a tu historia</h3><ol><li>En Instagram, elige la imagen de tu tarjeta.</li><li>Toca el sticker <b>Enlace</b> y pega este enlace.</li><li>Quien toque el sticker entrará a esta tarjeta.</li></ol><div class="hg-row"><input id="hgUrl" readonly><button id="hgCopy" type="button">Copiar</button></div><button class="hg-ok" id="hgOk" type="button">Listo</button></div>';
