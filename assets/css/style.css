@@ -543,3 +543,4 @@ html[data-theme="light"] .hero::before { background: radial-gradient(560px circl
 html[data-theme="light"] .mvp, html[data-theme="light"] .num-tile, html[data-theme="light"] .pf-card { background: linear-gradient(160deg, hsl(0 0% 100%), hsl(var(--primary) / .07)); border-color: hsl(var(--primary) / .16); box-shadow: 0 20px 44px -26px hsl(var(--primary) / .5); }
 html[data-theme="light"] .cards .card { filter: drop-shadow(0 26px 22px hsl(var(--primary) / .28)); }
 html[data-theme="light"] h2 { color: hsl(var(--foreground)); }
+.copyright { max-width: 62ch; margin: .9rem auto 0; padding: 0 1rem; text-align: center; font-size: .72rem; line-height: 1.5; color: hsl(var(--muted-foreground)); opacity: .8; }

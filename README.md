@@ -70,3 +70,6 @@ python3 -m http.server 8000
 - Página creada a partir del diseño de Capitalinas BC con los colores del escudo de Salvadoreñas (rosa y negro).
 - 9 jugadoras con estadísticas del LDU16F Clausura 2026; 6 con foto oficial de FESABAL.
 - Pendiente: resto del roster, fotos de Génesis, Natalia y María, roles, posiciones.
+
+## Derechos de autor
+© 2026 chuzin29. Todos los derechos reservados (ver `LICENSE`). Aparece en el pie de la página y en las etiquetas meta. No quitarlo ni cambiarlo.
