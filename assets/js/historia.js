@@ -15,31 +15,58 @@
   async function dibujar(j) {
     try { await document.fonts.ready; } catch (e) {}
     var W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
-    var ph = await img(j.modo === "foto" ? j.accion : (j.accion || j.foto)), logo = await img("assets/logo.png");
-    var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, hsl("--primary", 1, -38)); g.addColorStop(.45, "#05070c"); g.addColorStop(1, hsl("--primary", 1, -42));
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    var r = c.createRadialGradient(W * .85, 260, 20, W * .85, 260, 700); r.addColorStop(0, hsl("--primary", .55)); r.addColorStop(1, hsl("--primary", 0)); c.fillStyle = r; c.fillRect(0, 0, W, H);
-    var r2 = c.createRadialGradient(120, H - 280, 20, 120, H - 280, 640); r2.addColorStop(0, hsl("--accent", .35)); r2.addColorStop(1, hsl("--accent", 0)); c.fillStyle = r2; c.fillRect(0, 0, W, H);
-    var X = 90, Y = 250, CW = 900, CH = 1260;
-    c.save(); c.shadowColor = hsl("--primary", .6); c.shadowBlur = 90; rr(c, X, Y, CW, CH, 58); c.fillStyle = hsl("--primary", 1, -40); c.fill(); c.restore();
-    c.save(); rr(c, X, Y, CW, CH, 58); c.clip();
-    var cg = c.createLinearGradient(X, Y, X + CW, Y + CH); cg.addColorStop(0, hsl("--primary", 1, -30)); cg.addColorStop(1, "#04060b"); c.fillStyle = cg; c.fillRect(X, Y, CW, CH);
-    if (ph) { var full = j.modo === "foto", s = full ? Math.max(CW / ph.width, CH / ph.height) : Math.min(CW * 1.05 / ph.width, (CH - 260) / ph.height), w = ph.width * s, h = ph.height * s; c.drawImage(ph, X + (CW - w) * .5, full ? Y + (CH - h) * .15 : Y + CH - h - 110, w, h); }
-    else { c.font = "italic 900 560px " + DISP; c.textAlign = "center"; c.fillStyle = hsl("--primary", .35); c.fillText((j.nombre[0] + j.apellido[0]).toUpperCase(), X + CW / 2, Y + 640); }
-    var sh = c.createLinearGradient(0, Y + 420, 0, Y + CH); sh.addColorStop(0, "rgba(3,5,10,0)"); sh.addColorStop(.62, "rgba(3,5,10,.78)"); sh.addColorStop(1, "rgba(3,5,10,.96)"); c.fillStyle = sh; c.fillRect(X, Y, CW, CH);
+    var full = j.modo === "foto", ph = await img(full ? j.accion : (j.accion || j.foto)), logo = await img("assets/logo.png");
+    var ap = j.apellido.toUpperCase(), num = j.numero != null ? "#" + j.numero : "";
+    /* fondo */
+    var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, hsl("--primary", 1, -36)); g.addColorStop(.5, "#04060b"); g.addColorStop(1, hsl("--primary", 1, -40)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.save(); c.translate(W / 2, H / 2); c.rotate(-.42);
+    [[-900, 150, "--primary", .22], [-560, 90, "--accent", .2], [-330, 230, "--primary", .14], [60, 70, "--accent", .16], [260, 180, "--primary", .18]].forEach(function (b) { c.fillStyle = hsl(b[2], b[3]); c.fillRect(-1700, b[0], 3400, b[1]); });
     c.restore();
-    c.lineWidth = 5; rr(c, X, Y, CW, CH, 58); c.strokeStyle = hsl("--primary", .85, 8); c.stroke();
-    if (logo) c.drawImage(logo, X + 44, Y + 44, 150, 150);
-    c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "700 36px " + UI; if (c.letterSpacing !== undefined) c.letterSpacing = "10px"; c.fillText("FUSALMO".replace("FUSALMO", (EQ.nombre || "").toUpperCase().split(" ")[0]), X + CW - 44, Y + 90); if (c.letterSpacing !== undefined) c.letterSpacing = "0px";
+    c.fillStyle = "rgba(255,255,255,.07)"; for (var gx = 0; gx < 14; gx++) for (var gy = 0; gy < 9; gy++) { c.beginPath(); c.arc(640 + gx * 32, 60 + gy * 32, 3.2, 0, 7); c.fill(); }
+    c.save(); c.translate(70, 1780); c.rotate(-Math.PI / 2); c.font = "italic 900 330px " + DISP; c.textAlign = "left"; c.lineWidth = 3; c.strokeStyle = "rgba(255,255,255,.12)"; c.strokeText(ap, 0, 0); c.restore();
+    var r = c.createRadialGradient(W * .8, 330, 10, W * .8, 330, 760); r.addColorStop(0, hsl("--primary", .6)); r.addColorStop(1, hsl("--primary", 0)); c.fillStyle = r; c.fillRect(0, 0, W, H);
+    /* distintivo MVP */
+    var S = (window.SEMANAS || []).filter(function (s) { return s.mvp === j.numero; }), mvp = S.length ? S[S.length - 1] : null;
+    var X = 100, Y = mvp ? 330 : 270, CW = 880, CH = 1180;
+    /* tarjeta */
+    c.save(); c.shadowColor = hsl("--accent", .55); c.shadowBlur = 110; rr(c, X, Y, CW, CH, 62); c.fillStyle = hsl("--primary", 1, -40); c.fill(); c.restore();
+    c.save(); rr(c, X, Y, CW, CH, 62); c.clip();
+    var cg = c.createLinearGradient(X, Y, X + CW, Y + CH); cg.addColorStop(0, hsl("--primary", 1, -26)); cg.addColorStop(.6, "#05070d"); cg.addColorStop(1, hsl("--primary", 1, -38)); c.fillStyle = cg; c.fillRect(X, Y, CW, CH);
+    c.fillStyle = hsl("--primary", .55); c.beginPath(); c.moveTo(X, Y); c.lineTo(X + 470, Y); c.lineTo(X, Y + 470); c.fill();
+    c.fillStyle = hsl("--accent", .85); c.beginPath(); c.moveTo(X, Y); c.lineTo(X + 190, Y); c.lineTo(X, Y + 190); c.fill();
+    if (num) { c.font = "italic 900 640px " + DISP; c.textAlign = "center"; c.lineWidth = 6; c.strokeStyle = "rgba(255,255,255,.2)"; c.strokeText(num, X + CW * .55, Y + 640); }
+    if (!full) { var gl = c.createRadialGradient(X + CW / 2, Y + 560, 20, X + CW / 2, Y + 560, 470); gl.addColorStop(0, hsl("--accent", .38)); gl.addColorStop(1, hsl("--accent", 0)); c.fillStyle = gl; c.fillRect(X, Y, CW, CH); }
+    if (ph) { var s = full ? Math.max(CW / ph.width, CH / ph.height) : Math.min(CW * 1.05 / ph.width, (CH - 260) / ph.height), w = ph.width * s, h = ph.height * s; if (!full) { c.save(); c.shadowColor = hsl("--accent", .8); c.shadowBlur = 38; } c.drawImage(ph, X + (CW - w) * .5, full ? Y + (CH - h) * .15 : Y + CH - h - 120, w, h); if (!full) c.restore(); }
+    else { c.font = "italic 900 560px " + DISP; c.textAlign = "center"; c.fillStyle = hsl("--primary", .4); c.fillText((j.nombre[0] + j.apellido[0]).toUpperCase(), X + CW / 2, Y + 700); }
+    var sh = c.createLinearGradient(0, Y + 380, 0, Y + CH); sh.addColorStop(0, "rgba(3,5,10,0)"); sh.addColorStop(.58, "rgba(3,5,10,.8)"); sh.addColorStop(1, "rgba(3,5,10,.97)"); c.fillStyle = sh; c.fillRect(X, Y, CW, CH);
+    var fl = c.createLinearGradient(X, Y, X + CW, Y + CH * .5); fl.addColorStop(0, "rgba(255,255,255,.16)"); fl.addColorStop(.35, "rgba(255,255,255,0)"); c.fillStyle = fl; c.fillRect(X, Y, CW, CH);
+    c.restore();
+    c.lineWidth = 6; rr(c, X, Y, CW, CH, 62); var bg2 = c.createLinearGradient(X, Y, X + CW, Y + CH); bg2.addColorStop(0, hsl("--accent", 1, 12)); bg2.addColorStop(.5, hsl("--primary", 1, 8)); bg2.addColorStop(1, hsl("--accent", 1, 4)); c.strokeStyle = bg2; c.stroke();
+    c.lineWidth = 2; rr(c, X + 16, Y + 16, CW - 32, CH - 32, 48); c.strokeStyle = "rgba(255,255,255,.22)"; c.stroke();
+    if (logo) { c.save(); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 24; c.drawImage(logo, X + 44, Y + 44, 140, 140); c.restore(); }
+    c.textAlign = "right"; c.fillStyle = "#fff"; c.font = "800 38px " + UI; if (c.letterSpacing !== undefined) c.letterSpacing = "10px"; c.fillText((EQ.nombre || "").toUpperCase().split(" ")[0], X + CW - 46, Y + 92);
+    c.font = "600 26px " + UI; if (c.letterSpacing !== undefined) c.letterSpacing = "4px"; c.fillStyle = hsl("--accent", 1, 12); c.fillText((EQ.corta || "").toUpperCase(), X + CW - 46, Y + 136); if (c.letterSpacing !== undefined) c.letterSpacing = "0px";
+    /* nombre y número */
     c.textAlign = "left"; var by = Y + CH - 470;
-    if (j.numero != null) { c.font = "italic 900 300px " + DISP; var ng = c.createLinearGradient(0, by - 250, 0, by); ng.addColorStop(0, hsl("--accent", 1, 14)); ng.addColorStop(1, hsl("--accent", 1, -8)); c.fillStyle = ng; c.lineWidth = 8; c.strokeStyle = "rgba(255,255,255,.9)"; c.strokeText("#" + j.numero, X + 50, by); c.fillText("#" + j.numero, X + 50, by); }
-    c.fillStyle = "#fff"; c.font = "italic 600 88px Georgia,'Times New Roman',serif"; c.fillText(j.nombre, X + 50, by + 100);
-    var ap = j.apellido.toUpperCase(), fz = 170; c.font = "italic 900 " + fz + "px " + DISP; while (c.measureText(ap).width > CW - 100 && fz > 60) { fz -= 6; c.font = "italic 900 " + fz + "px " + DISP; } c.fillText(ap, X + 50, by + 100 + fz * .86);
-    var st = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"]], bw = (CW - 100 - 4 * 14) / 5, sy = Y + CH - 150;
-    st.forEach(function (q, i) { var x = X + 50 + i * (bw + 14), v = j.stats[q[0]]; rr(c, x, sy, bw, 112, 22); c.fillStyle = "rgba(255,255,255,.1)"; c.fill(); c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 62); c.fillStyle = hsl("--accent", 1, 10); c.font = "700 26px " + UI; c.fillText(q[1], x + bw / 2, sy + 98); });
-    c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 70px " + UI; c.fillText("Mira mi tarjeta", W / 2, Y + CH + 140);
-    c.fillStyle = "rgba(255,255,255,.72)"; c.font = "500 36px " + UI; c.fillText((EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), W / 2, Y + CH + 205);
-    c.fillStyle = hsl("--accent", 1, 8); c.font = "700 40px " + UI; c.fillText(location.host + location.pathname.replace(/index\.html$/, "").replace(/\/$/, ""), W / 2, Y + CH + 275);
+    if (num) { c.font = "italic 900 300px " + DISP; var ng = c.createLinearGradient(0, by - 250, 0, by); ng.addColorStop(0, hsl("--accent", 1, 16)); ng.addColorStop(1, hsl("--accent", 1, -10)); c.save(); c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 30; c.lineWidth = 9; c.strokeStyle = "rgba(255,255,255,.95)"; c.strokeText(num, X + 52, by); c.fillStyle = ng; c.fillText(num, X + 52, by); c.restore(); }
+    if (j.rol) { c.font = "800 30px " + UI; var rw = c.measureText(j.rol.toUpperCase()).width + 44, rx = X + CW - 52 - rw; rr(c, rx, by - 86, rw, 54, 27); c.fillStyle = hsl("--accent", 1, -4); c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(j.rol.toUpperCase(), rx + rw / 2, by - 48); c.textAlign = "left"; }
+    c.fillStyle = "#fff"; c.font = "italic 600 90px Georgia,'Times New Roman',serif"; c.fillText(j.nombre, X + 52, by + 104);
+    var fz = 176; c.font = "italic 900 " + fz + "px " + DISP; while (c.measureText(ap).width > CW - 104 && fz > 60) { fz -= 6; c.font = "italic 900 " + fz + "px " + DISP; }
+    c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 36; c.fillText(ap, X + 52, by + 104 + fz * .86); c.restore();
+    /* estadísticas */
+    var st = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"]], bw = (CW - 104 - 4 * 14) / 5, sy = Y + CH - 156;
+    st.forEach(function (q, i) {
+      var x = X + 52 + i * (bw + 14), v = j.stats[q[0]], mx = Math.max.apply(null, J.map(function (z) { return z.stats[q[0]] || 0; })), lead = q[0] !== "pj" && v != null && v > 0 && v === mx;
+      rr(c, x, sy, bw, 116, 22); var bgs = c.createLinearGradient(x, sy, x, sy + 116); bgs.addColorStop(0, lead ? hsl("--accent", .85) : "rgba(255,255,255,.14)"); bgs.addColorStop(1, lead ? hsl("--accent", .5, -10) : "rgba(255,255,255,.05)"); c.fillStyle = bgs; c.fill();
+      c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 64); c.fillStyle = lead ? "#fff" : hsl("--accent", 1, 10); c.font = "800 26px " + UI; c.fillText(q[1] + (lead ? " ★" : ""), x + bw / 2, sy + 100);
+    });
+    /* MVP */
+    if (mvp) { var tx = "MVP · JUEGO " + mvp.juego; c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, 190, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.fillText(tx, W / 2 + 26, 245);
+      c.fillStyle = "#fff"; c.beginPath(); var cx = mx0 + 48, cy = 232; c.moveTo(cx - 18, cy + 12); c.lineTo(cx - 24, cy - 12); c.lineTo(cx - 9, cy); c.lineTo(cx, cy - 18); c.lineTo(cx + 9, cy); c.lineTo(cx + 24, cy - 12); c.lineTo(cx + 18, cy + 12); c.closePath(); c.fill(); }
+    /* pie */
+    c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 74px " + UI; c.fillText("Mira mi tarjeta", W / 2, Y + CH + 130);
+    c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText((EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), W / 2, Y + CH + 192);
+    c.strokeStyle = hsl("--accent", 1, 10); c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round"; [0, 34].forEach(function (o) { c.globalAlpha = o ? .45 : 1; c.beginPath(); c.moveTo(W / 2 - 34, Y + CH + 240 + o); c.lineTo(W / 2, Y + CH + 272 + o); c.lineTo(W / 2 + 34, Y + CH + 240 + o); c.stroke(); }); c.globalAlpha = 1;
     return cv;
   }
   var btn = document.createElement("button"); btn.className = "pf-btn"; btn.id = "pfStory"; btn.type = "button"; btn.setAttribute("aria-label", "Compartir en historias"); btn.title = "Compartir en historias";
