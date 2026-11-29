@@ -26,7 +26,8 @@ details { background: var(--card); border: 1px solid var(--line); border-radius:
 summary { padding: 14px 16px; cursor: pointer; font-weight: 700; list-style: none; display: flex; gap: 10px; align-items: center; } summary::-webkit-details-marker { display: none; }
 summary .n { min-width: 2.4em; color: var(--ac); } summary .s { margin-left: auto; font-weight: 400; color: var(--mut); font-size: .8rem; }
 .in { padding: 0 16px 16px; display: grid; gap: 12px; } .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; } .row > label { flex: 1 1 140px; } input[type=file] { font-size: .8rem; }
-.ph { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .ph img { width: 64px; height: 80px; object-fit: cover; border-radius: 10px; background: var(--card2); }
+.ph { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .frame { width: 120px; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden; background: var(--card2); border: 1px solid var(--line); flex: none; } .ph .frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.ph img { width: 64px; height: 80px; object-fit: cover; border-radius: 10px; background: var(--card2); }
 .bar[hidden] { display: none; } .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 12px; align-items: center; justify-content: center; z-index: 6; }
 .bar span { color: var(--mut); font-size: .85rem; } .bar button { min-width: 160px; }
 #msg { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); max-width: 92vw; padding: .7rem 1rem; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); z-index: 9; display: none; }
@@ -102,9 +103,15 @@ ol, ul { margin: .4rem 0 0; padding-left: 1.2rem; }
       '<label>Frase de la tarjeta<textarea data-p="' + p + 'frase" rows="2" maxlength="160">' + esc(j.frase) + "</textarea></label>" +
       '<div class="mut">Estadísticas por juego</div><div class="grid">' + N(p + "stats.pj", "Juegos", s.pj) + N(p + "stats.pts", "Puntos totales", s.pts) + N(p + "stats.ppp", "Puntos / juego", s.ppp) + N(p + "stats.rpp", "Rebotes / juego", s.rpp) + N(p + "stats.app", "Asist. / juego", s.app) + N(p + "stats.rop", "Robos / juego", s.rop) + N(p + "stats.tl", "Tiros libres %", s.tl) + "</div>" +
       '<div class="mut">Totales de la temporada</div><div class="grid">' + F(p + "ext.mpj", "Min. / juego", e.mpj) + N(p + "ext.ast", "Asistencias", e.ast) + N(p + "ext.reb", "Rebotes", e.reb) + N(p + "ext.rec", "Robos", e.rec) + N(p + "ext.blq", "Bloqueos", e.blq) + N(p + "ext.tri", "Triples", e.tri) + N(p + "ext.ef", "Eficiencia", e.ef) + N(p + "ext.pm", "+/-", e.pm) + N(p + "ext.per", "Pérdidas", e.per) + "</div>" +
-      '<div class="ph">' + (img ? '<img src="../' + esc(img) + '" alt="">' : "") + '<div class="row"><label>Foto<select data-tipo="' + i + '"><option value="accion">Foto de acción (completa)</option><option value="foto">Recorte con fondo transparente</option></select></label><label>Elegir archivo<input type="file" accept="image/png,image/jpeg" data-foto="' + i + '"></label></div></div>' +
+      (j.accion ? encHTML(j, i) : "") + '<div class="ph">' + (img ? '<img src="../' + esc(img) + '" alt="">' : "") + '<div class="row"><label>Foto<select data-tipo="' + i + '"><option value="accion">Foto de acción (completa)</option><option value="foto">Recorte con fondo transparente</option></select></label><label>Elegir archivo<input type="file" accept="image/png,image/jpeg" data-foto="' + i + '"></label></div></div>' +
       (img ? '<button class="sec" type="button" data-quitar="' + i + '">Quitar foto</button>' : "") +
       '<button class="del" type="button" data-del="' + i + '">Eliminar jugador</button></div></details>';
+  }
+  function encXY(j) { var m = /^\s*(-?[\d.]+)%\s+(-?[\d.]+)%\s*$/.exec(j.enc || ""); return m ? [+m[1], +m[2]] : [40, 0]; }
+  function encHTML(j, i) {
+    var xy = encXY(j);
+    return '<div class="mut">Posición de la foto en la tarjeta</div><div class="ph"><div class="frame"><img data-pv="' + i + '" src="../' + esc(j.accion) + '" alt="" style="object-position:' + xy[0] + "% " + xy[1] + '%"></div><div class="in" style="padding:0;flex:1;min-width:160px">' +
+      '<label>Horizontal<input type="range" min="0" max="100" value="' + xy[0] + '" data-enc="x" data-i="' + i + '"></label><label>Vertical<input type="range" min="0" max="100" value="' + xy[1] + '" data-enc="y" data-i="' + i + '"></label><button class="sec" type="button" data-encreset="' + i + '">Restablecer</button></div></div>';
   }
   function semanaHTML(w, i) {
     var p = "semanas." + i + ".", l = w.linea || {}, pod = w.podio || [];
@@ -124,7 +131,9 @@ ol, ul { margin: .4rem 0 0; padding-left: 1.2rem; }
   function estado() { $("#estado").textContent = dirty ? "Hay cambios sin guardar" : "Sin cambios"; $("#guardar").disabled = !dirty; }
   function marcar() { dirty = true; estado(); }
   function set(path, v) { var k = path.split("."), o = D; for (var i = 0; i < k.length - 1; i++) { if (o[k[i]] == null) o[k[i]] = {}; o = o[k[i]]; } var last = k[k.length - 1]; if (v === "" && /^(rol|alt)$/.test(last)) delete o[last]; else o[last] = v; }
-  $("#ed").addEventListener("input", function (e) { var t = e.target; if (!t.dataset.p) return; var v = t.value; if (t.tagName === "SELECT" && /\.mvp$/.test(t.dataset.p)) v = +v; set(t.dataset.p, v); marcar(); });
+  $("#ed").addEventListener("input", function (e) { var t = e.target;
+    if (t.dataset.enc) { var i = +t.dataset.i, xy = encXY(D.jugadoras[i]), k = t.dataset.enc === "x" ? 0 : 1; xy[k] = +t.value; D.jugadoras[i].enc = xy[0] + "% " + xy[1] + "%"; var pv = document.querySelector('[data-pv="' + i + '"]'); if (pv) pv.style.objectPosition = D.jugadoras[i].enc; marcar(); return; }
+    if (!t.dataset.p) return; var v = t.value; if (t.tagName === "SELECT" && /\.mvp$/.test(t.dataset.p)) v = +v; set(t.dataset.p, v); marcar(); });
   $("#ed").addEventListener("toggle", function (e) { var d = e.target; if (d.dataset.i != null) abierto[d.dataset.i] = d.open; if (d.dataset.w != null) abierto["w" + d.dataset.w] = d.open; }, true);
   $("#ed").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -132,7 +141,8 @@ ol, ul { margin: .4rem 0 0; padding-left: 1.2rem; }
     else if (b.id === "addw") { var u = D.semanas[D.semanas.length - 1] || {}; D.semanas.push({ juego: (u.juego || 0) + 1, mvp: (D.jugadoras.filter(function (j) { return j.numero != null; })[0] || {}).numero, rival: "", marcador: "", linea: {}, podio: [] }); abierto["w" + (D.semanas.length - 1)] = true; pintar(); marcar(); }
     else if (b.dataset.del != null) { var j = D.jugadoras[+b.dataset.del]; if (confirm("¿Eliminar a " + j.nombre + " " + j.apellido + "?")) { D.jugadoras.splice(+b.dataset.del, 1); abierto = {}; pintar(); marcar(); } }
     else if (b.dataset.delw != null) { if (confirm("¿Eliminar este MVP?")) { D.semanas.splice(+b.dataset.delw, 1); abierto = {}; pintar(); marcar(); } }
-    else if (b.dataset.quitar != null) { var q = D.jugadoras[+b.dataset.quitar]; delete q.foto; delete q.accion; delete q.modo; pintar(); marcar(); }
+    else if (b.dataset.encreset != null) { delete D.jugadoras[+b.dataset.encreset].enc; abierto[b.dataset.encreset] = true; pintar(); marcar(); }
+    else if (b.dataset.quitar != null) { var q = D.jugadoras[+b.dataset.quitar]; delete q.foto; delete q.accion; delete q.modo; delete q.enc; pintar(); marcar(); }
   });
   /* ---- fotos ---- */
   function reducir(file, tipoPng) {
