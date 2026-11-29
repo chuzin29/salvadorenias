@@ -102,3 +102,5 @@ python3 -m http.server 8000
 - Botón «Donaciones» en el inicio (`assets/js/apoyo.js`): enlace de pago de Niu y pasos para registrarse con el código de referido.
 
 - Compartir en historias: si la jugadora fue MVP, ofrece elegir tarjeta MVP (linea del juego) o tarjeta normal.
+
+- Dupla/triplete galactico: si varias jugadoras empatan en eficiencia, agrega en SEMANAS del juego `tambien: [{ mvp: NUMERO, linea: { pts, reb, ast, rec, ef } }]` (la principal queda en mvp/linea). La pagina muestra cada una en su tarjeta con animacion y la historia dice DUPLA o TRIPLETE GALACTICO.

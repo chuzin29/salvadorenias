@@ -12,7 +12,7 @@
   function key(j) { return j.numero == null ? "j" + J.indexOf(j) : j.numero; }
   function url(j) { return location.origin + location.pathname + (EQ.id ? "?e=" + EQ.id : "") + "#perfil-" + key(j); }
   var DISP = "'Barlow Condensed','Arial Narrow',Impact,sans-serif", UI = "'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif";
-  function ultimoMvp(j) { var S = (window.SEMANAS || []).filter(function (s) { return j.numero != null && s.mvp === j.numero; }); return S.length ? S[S.length - 1] : null; }
+  function ultimoMvp(j) { var r = null; (window.SEMANAS || []).forEach(function (s) { if (j.numero == null) return; var g = [{ num: s.mvp, linea: s.linea }].concat((s.tambien || []).map(function (t) { return { num: t.mvp, linea: t.linea }; })); g.forEach(function (m) { if (m.num === j.numero) r = { juego: s.juego, rival: s.rival, marcador: s.marcador, linea: m.linea, n: g.length }; }); }); return r; }
   async function dibujar(j, esMvp) {
     try { await document.fonts.ready; } catch (e) {}
     var W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
@@ -62,7 +62,7 @@
       c.textAlign = "center"; c.fillStyle = lead ? ON() : "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 64); c.fillStyle = lead ? ON() : hsl("--accent", 1, 10); c.font = "800 26px " + UI; c.fillText(q[1] + (lead ? " ★" : ""), x + bw / 2, sy + 100);
     });
     /* MVP */
-    if (mvp) { var tx = "MVP · JUEGO " + mvp.juego; c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, 190, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, 245);
+    if (mvp) { var tx = (mvp.n > 2 ? "TRIPLETE GALÁCTICO" : mvp.n > 1 ? "DUPLA GALÁCTICA" : "MVP") + " · JUEGO " + mvp.juego; c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, 190, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, 245);
       c.fillStyle = ON(); c.beginPath(); var cx = mx0 + 48, cy = 232; c.moveTo(cx - 18, cy + 12); c.lineTo(cx - 24, cy - 12); c.lineTo(cx - 9, cy); c.lineTo(cx, cy - 18); c.lineTo(cx + 9, cy); c.lineTo(cx + 24, cy - 12); c.lineTo(cx + 18, cy + 12); c.closePath(); c.fill(); }
     /* pie */
     c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 74px " + UI; c.fillText("Mira mi tarjeta", W / 2, Y + CH + 130);
@@ -97,7 +97,7 @@
   btn.addEventListener("click", function () {
     var j = actual(), m = j && ultimoMvp(j); if (!j || busy) return;
     if (!m) return compartir(j, false);
-    document.getElementById("hsMvp").textContent = "MVP del juego " + m.juego + " (" + m.linea.pts + " pts, Ef " + m.linea.ef + ")";
+    document.getElementById("hsMvp").textContent = (m.n > 2 ? "Triplete galáctico" : m.n > 1 ? "Dupla galáctica" : "MVP") + " del juego " + m.juego + " (" + m.linea.pts + " pts, Ef " + m.linea.ef + ")";
     hs.hidden = false;
     document.getElementById("hsMvp").onclick = function () { hs.hidden = true; compartir(j, true); };
     document.getElementById("hsNorm").onclick = function () { hs.hidden = true; compartir(j, false); };
