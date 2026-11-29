@@ -54,7 +54,7 @@
       var link = url(j); try { if (navigator.clipboard) navigator.clipboard.writeText(link); } catch (e) {}
       var cv = await dibujar(j), blob = await new Promise(function (ok) { cv.toBlob(ok, "image/png"); });
       var name = "tarjeta-" + (j.nombre + "-" + j.apellido).toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png", file = new File([blob], name, { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: j.nombre + " " + j.apellido, text: "Mira mi tarjeta: " + link }); say("Enlace copiado: pégalo con el sticker «Enlace»"); }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); say("Enlace copiado: pégalo con el sticker «Enlace»"); }
       else { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); say("Imagen guardada. Súbela a tu historia; el enlace está copiado"); }
     } catch (e) { if (e && e.name !== "AbortError") say("No se pudo crear la imagen"); }
     busy = false;
