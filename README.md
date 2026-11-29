@@ -77,6 +77,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 29/11/2026 · Corona nueva
+- La corona de MVP (página e historias) ahora tiene puntitas redondas y va sobre un balón, en los colores del club.
+
 ### 29/11/2026 · Marcador del juego 7
 - Salvadoreñas 41 - 10 Fusalmo 16F (28/11/2026), tomado del box score de FESABAL.
 

@@ -59,9 +59,15 @@
       c.textAlign = "center"; c.fillStyle = lead ? ON() : "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 64); c.fillStyle = lead ? ON() : hsl("--accent", 1, 10); c.font = "800 26px " + UI; c.fillText(q[1] + (lead ? " ★" : ""), x + bw / 2, sy + 100);
     });
   }
-  function corona(c, cx, cy, k) { c.beginPath(); [[-18, 12], [-24, -12], [-9, 0], [0, -18], [9, 0], [24, -12], [18, 12]].forEach(function (p, i) { c[i ? "lineTo" : "moveTo"](cx + p[0] * k, cy + p[1] * k); }); c.closePath(); c.fill(); }
+  /* Corona con puntitas sobre un balón (dibujo de 100×112); alto = h */
+  function corona(c, cx, y, h, color, lineas) {
+    var k = h / 104; c.save(); c.translate(cx - 50 * k, y - 7 * k); c.scale(k, k); c.fillStyle = color;
+    [[13, 28], [30, 15], [50, 9], [70, 15], [87, 28]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 5, 0, 7); c.fill(); });
+    c.fill(new Path2D("M27 50L17 35L34 41L33 23L43 39L50 17L57 39L67 23L66 41L83 35L73 50Q50 43 27 50ZM27 53Q50 46 73 53L71 58Q50 52 29 58Z")); c.beginPath(); c.arc(50, 85, 26, 0, 7); c.fill();
+    c.shadowBlur = 0; c.strokeStyle = lineas; c.lineWidth = 2.6; c.lineCap = "round"; c.stroke(new Path2D("M24.5 79Q38 83 50 74T72.500 70M24.200 87Q50 93 75.800 84M41 61Q31 82 44 108M31 102Q50 91 68 104")); c.restore();
+  }
   function distintivo(c, W, y, tx) {
-    c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, y, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, y + 55); corona(c, mx0 + 48, y + 42, 1);
+    c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, y, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, y + 55); corona(c, mx0 + 52, y + 10, 62, ON(), hsl("--primary", 1, -4));
   }
   function pie(c, W, y, sub) {
     /* enlace de la página */
@@ -119,7 +125,7 @@
       var m = g[k], p = pos[k]; if (!m) return;
       var e = p.w / 880, y = p.top - 28 - 1180 * e, mid = p.x + p.w / 2, uno = k === 0;
       c.save(); c.translate(p.x, y); c.scale(e, e); tarjeta(c, m.j, fotos[k], logo, 0, 0, true, null); c.restore();
-      if (uno) { c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 24; c.fillStyle = hsl("--accent", 1, 10); corona(c, mid, y - 42, 2.4); c.restore(); }
+      if (uno) { c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 24; corona(c, mid, y - 92, 88, hsl("--accent", 1, 10), "#14040d"); c.restore(); }
       /* escalón */
       var bx = p.x, bw = p.w, bh = 1640 - p.top;
       rr(c, bx, p.top, bw, bh, 26); c.fillStyle = "#05070d"; c.fill();

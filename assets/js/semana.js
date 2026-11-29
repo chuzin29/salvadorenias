@@ -6,7 +6,7 @@
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var idx = function (n) { return J.findIndex(function (j) { return j.numero === n; }); };
-  var CROWN = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+  var CROWN = '<svg class="corona" viewBox="0 3 100 109" width="1em" height="1.09em" fill="currentColor" aria-hidden="true"><circle cx="13" cy="28" r="5"/><circle cx="30" cy="15" r="5"/><circle cx="50" cy="9" r="5"/><circle cx="70" cy="15" r="5"/><circle cx="87" cy="28" r="5"/><path d="M27 50L17 35L34 41L33 23L43 39L50 17L57 39L67 23L66 41L83 35L73 50Q50 43 27 50ZM27 53Q50 46 73 53L71 58Q50 52 29 58Z"/><circle cx="50" cy="85" r="26"/><path class="seam" d="M24.5 79Q38 83 50 74T72.500 70M24.200 87Q50 93 75.800 84M41 61Q31 82 44 108M31 102Q50 91 68 104" fill="none" stroke-width="2.8" stroke-linecap="round"/></svg>';
   var cur = S.length - 1;
   sec.hidden = false;
   var tabs = S.length > 1 ? '<div class="mvp-tabs" role="tablist" aria-label="Juegos">' + S.map(function (s, i) { return '<button type="button" role="tab" data-i="' + i + '">Juego ' + s.juego + "</button>"; }).join("") + "</div>" : "";

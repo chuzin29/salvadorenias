@@ -584,3 +584,8 @@ html[data-theme="light"] h2 { color: hsl(var(--foreground)); }
 .gx-1 .gx-rank { background: hsl(var(--primary)); border-color: transparent; color: hsl(var(--primary-foreground)); }
 @media (min-width: 860px) { .gx-row { align-items: end; } .gx-row .gx-1 { order: 2; } .gx-row .gx-p:nth-child(2) { order: 1; } .gx-row .gx-p:nth-child(3) { order: 3; } .gx-1 .mvp-card { width: 270px; } .gx-row::before { top: 190px; } }
 .gx-share { position: relative; z-index: 1; border: 0; font-family: inherit; cursor: pointer; }
+.corona .seam { stroke: #14040d; }
+.mvp-tag .corona { font-size: 1.55em; flex: none; } .mvp-tag .corona .seam { stroke: hsl(var(--primary)); }
+.mvp-crown { font-size: 3.4rem; top: -48px; line-height: 0; }
+.mvp-card { margin-top: 30px; }
+.mvp.gx-on .mvp-crown { color: hsl(329 90% 62%); }
