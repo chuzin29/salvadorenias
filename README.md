@@ -21,6 +21,25 @@ Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada juga
 4. **Frase del equipo y Instagram:** no se inventó ningún lema ni enlace; el botón de Instagram se quitó hasta tener la cuenta. La tarjeta dice «U16 Femenino» donde Capitalinas tiene su lema.
 5. Probar en teléfonos reales (Android e iPhone).
 
+## Panel de admin (`/admin`)
+Editor para cambiar jugadores, estadísticas, frases, fotos y MVP sin tocar el código. Solo entra la cuenta de Google del administrador (`ADMIN_EMAIL`). Al guardar, una función de Vercel (`api/`) sube el cambio al repo de GitHub y Vercel republica en menos de un minuto. No usa base de datos: los datos siguen en `assets/js/jugadoras.js`, con historial en GitHub.
+
+**Configuración (una sola vez):**
+1. **Google:** Google Cloud Console → APIs y servicios → Pantalla de consentimiento (externa; agregar el correo del admin como usuario de prueba) → Credenciales → Crear ID de cliente OAuth → «Aplicación web». En «Orígenes de JavaScript autorizados» poner la dirección de la página (ej. `https://salvadorenias.vercel.app`). Copiar el ID de cliente.
+2. **GitHub:** Settings → Developer settings → Personal access tokens → Fine-grained. Solo este repositorio; permiso **Contents: Read and write**. Copiar el token (vence: renovarlo antes).
+3. **Vercel:** Project → Settings → Environment Variables:
+   - `GOOGLE_CLIENT_ID` = el ID de cliente
+   - `ADMIN_EMAIL` = correo permitido (brandonespinoza562@gmail.com)
+   - `GITHUB_TOKEN` = el token
+   - `GITHUB_REPO` = `chuzin29/salvadorenias`
+   Luego **Redeploy**.
+4. Entrar a `/admin` con Google.
+
+**Seguridad:** cada petición revisa el token de Google (audiencia, correo verificado y que sea exactamente `ADMIN_EMAIL`); el servidor valida y limpia todos los datos antes de escribir, solo toca `assets/js/jugadoras.js` y `assets/fotos/`, y las fotos se limitan a PNG/JPG de 900 KB. El token de GitHub nunca llega al navegador.
+
+**Notas:** los números de camiseta no se pueden repetir; el MVP debe ser un número existente. 
+
+
 ## Actualizar después de cada juego
 
 Brandon manda una captura de la tabla de estadísticas del equipo en FESABAL (LDU16F, temporada en curso). Pasos:
@@ -79,3 +98,4 @@ python3 -m http.server 8000
 ## Derechos de autor
 © 2026 chuzin29. Todos los derechos reservados (ver `LICENSE`). Aparece en el pie de la página y en las etiquetas meta. No quitarlo ni cambiarlo.
 - Compartir en historias: botón en el perfil de cada jugador/a que crea una imagen 1080×1920 de su tarjeta (`assets/js/historia.js`) y abre el menú de compartir del celular. Instagram no deja agregar el enlace desde una web: queda copiado y se pega con el sticker «Enlace».
+- Panel de admin en `/admin` con inicio de sesión de Google; guarda en GitHub (ver «Panel de admin»). Faltan configurar las variables en Vercel.
