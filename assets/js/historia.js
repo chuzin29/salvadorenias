@@ -12,7 +12,8 @@
   function key(j) { return j.numero == null ? "j" + J.indexOf(j) : j.numero; }
   function url(j) { return location.origin + location.pathname + (EQ.id ? "?e=" + EQ.id : "") + "#perfil-" + key(j); }
   var DISP = "'Barlow Condensed','Arial Narrow',Impact,sans-serif", UI = "'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif";
-  async function dibujar(j) {
+  function ultimoMvp(j) { var S = (window.SEMANAS || []).filter(function (s) { return j.numero != null && s.mvp === j.numero; }); return S.length ? S[S.length - 1] : null; }
+  async function dibujar(j, esMvp) {
     try { await document.fonts.ready; } catch (e) {}
     var W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
     var full = j.modo === "foto", ph = await img(full ? j.accion : (j.accion || j.foto)), logo = await img("assets/logo.png");
@@ -26,7 +27,7 @@
     c.save(); c.translate(70, 1780); c.rotate(-Math.PI / 2); c.font = "italic 900 330px " + DISP; c.textAlign = "left"; c.lineWidth = 3; c.strokeStyle = "rgba(255,255,255,.12)"; c.strokeText(ap, 0, 0); c.restore();
     var r = c.createRadialGradient(W * .8, 330, 10, W * .8, 330, 760); r.addColorStop(0, hsl("--primary", .6)); r.addColorStop(1, hsl("--primary", 0)); c.fillStyle = r; c.fillRect(0, 0, W, H);
     /* distintivo MVP */
-    var S = (window.SEMANAS || []).filter(function (s) { return s.mvp === j.numero; }), mvp = S.length ? S[S.length - 1] : null;
+    var mvp = esMvp ? ultimoMvp(j) : null;
     var X = 100, Y = mvp ? 330 : 270, CW = 880, CH = 1180;
     /* tarjeta */
     c.save(); c.shadowColor = hsl("--accent", .55); c.shadowBlur = 110; rr(c, X, Y, CW, CH, 62); c.fillStyle = hsl("--primary", 1, -40); c.fill(); c.restore();
@@ -54,9 +55,9 @@
     var fz = 176; c.font = "italic 900 " + fz + "px " + DISP; while (c.measureText(ap).width > CW - 104 && fz > 60) { fz -= 6; c.font = "italic 900 " + fz + "px " + DISP; }
     c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 36; c.fillText(ap, X + 52, by + 104 + fz * .86); c.restore();
     /* estadísticas */
-    var st = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"]], bw = (CW - 104 - 4 * 14) / 5, sy = Y + CH - 156;
+    var st = mvp ? [["pts", "PTS"], ["reb", "REB"], ["ast", "AST"], ["rec", "ROB"], ["ef", "EF"]] : [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"]], bw = (CW - 104 - 4 * 14) / 5, sy = Y + CH - 156;
     st.forEach(function (q, i) {
-      var x = X + 52 + i * (bw + 14), v = j.stats[q[0]], mx = Math.max.apply(null, J.map(function (z) { return z.stats[q[0]] || 0; })), lead = q[0] !== "pj" && v != null && v > 0 && v === mx;
+      var x = X + 52 + i * (bw + 14), v = mvp ? mvp.linea[q[0]] : j.stats[q[0]], mx = mvp ? 0 : Math.max.apply(null, J.map(function (z) { return z.stats[q[0]] || 0; })), lead = mvp ? q[0] === "ef" : (q[0] !== "pj" && v != null && v > 0 && v === mx);
       rr(c, x, sy, bw, 116, 22); var bgs = c.createLinearGradient(x, sy, x, sy + 116); bgs.addColorStop(0, lead ? hsl("--accent", .85) : "rgba(255,255,255,.14)"); bgs.addColorStop(1, lead ? hsl("--accent", .5, -10) : "rgba(255,255,255,.05)"); c.fillStyle = bgs; c.fill();
       c.textAlign = "center"; c.fillStyle = lead ? ON() : "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 64); c.fillStyle = lead ? ON() : hsl("--accent", 1, 10); c.font = "800 26px " + UI; c.fillText(q[1] + (lead ? " ★" : ""), x + bw / 2, sy + 100);
     });
@@ -65,7 +66,7 @@
       c.fillStyle = ON(); c.beginPath(); var cx = mx0 + 48, cy = 232; c.moveTo(cx - 18, cy + 12); c.lineTo(cx - 24, cy - 12); c.lineTo(cx - 9, cy); c.lineTo(cx, cy - 18); c.lineTo(cx + 9, cy); c.lineTo(cx + 24, cy - 12); c.lineTo(cx + 18, cy + 12); c.closePath(); c.fill(); }
     /* pie */
     c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 74px " + UI; c.fillText("Mira mi tarjeta", W / 2, Y + CH + 130);
-    c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText((EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), W / 2, Y + CH + 192);
+    c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText(mvp ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""), W / 2, Y + CH + 192);
     c.strokeStyle = hsl("--accent", 1, 10); c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round"; [0, 34].forEach(function (o) { c.globalAlpha = o ? .45 : 1; c.beginPath(); c.moveTo(W / 2 - 34, Y + CH + 240 + o); c.lineTo(W / 2, Y + CH + 272 + o); c.lineTo(W / 2 + 34, Y + CH + 240 + o); c.stroke(); }); c.globalAlpha = 1;
     return cv;
   }
@@ -87,17 +88,30 @@
     if (navigator.clipboard) navigator.clipboard.writeText(i.value).then(ok, function () { try { document.execCommand("copy"); ok(); } catch (e) {} }); else { try { document.execCommand("copy"); ok(); } catch (e) {} }
   });
   function guia(link) { document.getElementById("hgUrl").value = link; document.getElementById("hgCopy").textContent = "Copiar"; hg.hidden = false; }
+  var hs = document.createElement("div"); hs.className = "hg"; hs.hidden = true; hs.setAttribute("role", "dialog"); hs.setAttribute("aria-modal", "true"); hs.setAttribute("aria-label", "Elegir tarjeta");
+  hs.innerHTML = '<div class="hg-box"><h3>¿Qué tarjeta quieres compartir?</h3><div style="display:grid;gap:10px"><button class="hg-ok" id="hsMvp" type="button"></button><button class="hg-ok" id="hsNorm" type="button" style="opacity:.85">Tarjeta normal con estadísticas</button></div></div>';
+  document.body.appendChild(hs);
+  hs.addEventListener("click", function (e) { if (e.target === hs) hs.hidden = true; });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") hs.hidden = true; });
   var busy = false;
-  btn.addEventListener("click", async function () {
-    var j = actual(), t = document.getElementById("pfToast"); if (!j || busy) return; busy = true;
+  btn.addEventListener("click", function () {
+    var j = actual(), m = j && ultimoMvp(j); if (!j || busy) return;
+    if (!m) return compartir(j, false);
+    document.getElementById("hsMvp").textContent = "MVP del juego " + m.juego + " (" + m.linea.pts + " pts, Ef " + m.linea.ef + ")";
+    hs.hidden = false;
+    document.getElementById("hsMvp").onclick = function () { hs.hidden = true; compartir(j, true); };
+    document.getElementById("hsNorm").onclick = function () { hs.hidden = true; compartir(j, false); };
+  });
+  async function compartir(j, esMvp) {
+    var t = document.getElementById("pfToast"); if (busy) return; busy = true;
     var say = function (m) { if (!t) return; t.textContent = m; t.classList.add("on"); setTimeout(function () { t.classList.remove("on"); }, 3200); };
     try {
       var link = url(j); try { if (navigator.clipboard) navigator.clipboard.writeText(link); } catch (e) {}
-      var cv = await dibujar(j), blob = await new Promise(function (ok) { cv.toBlob(ok, "image/png"); });
-      var name = "tarjeta-" + (j.nombre + "-" + j.apellido).toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png", file = new File([blob], name, { type: "image/png" });
+      var cv = await dibujar(j, esMvp), blob = await new Promise(function (ok) { cv.toBlob(ok, "image/png"); });
+      var name = "tarjeta-" + ((esMvp ? "mvp-" : "") + j.nombre + "-" + j.apellido).toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png", file = new File([blob], name, { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); guia(link); }
       else { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); guia(link); }
     } catch (e) { if (e && e.name !== "AbortError") say("No se pudo crear la imagen"); }
     busy = false;
-  });
+  }
 })();
