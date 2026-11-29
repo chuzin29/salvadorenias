@@ -12,7 +12,7 @@
   function key(j) { return j.numero == null ? "j" + J.indexOf(j) : j.numero; }
   function url(j) { return location.origin + location.pathname + (EQ.id ? "?e=" + EQ.id : "") + "#perfil-" + key(j); }
   var DISP = "'Barlow Condensed','Arial Narrow',Impact,sans-serif", UI = "'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif";
-  function ultimoMvp(j) { var r = null; (window.SEMANAS || []).forEach(function (s) { if (j.numero == null) return; var g = [{ num: s.mvp, linea: s.linea }].concat((s.tambien || []).map(function (t) { return { num: t.mvp, linea: t.linea }; })); g.forEach(function (m) { if (m.num === j.numero) r = { juego: s.juego, rival: s.rival, marcador: s.marcador, linea: m.linea, n: g.length }; }); }); return r; }
+  function ultimoMvp(j) { var S = (window.SEMANAS || []).filter(function (s) { return j.numero != null && s.mvp === j.numero; }), s = S.length ? S[S.length - 1] : null; return s ? { juego: s.juego, rival: s.rival, marcador: s.marcador, linea: s.linea, n: 1 } : null; }
   async function dibujar(j, esMvp) {
     try { await document.fonts.ready; } catch (e) {}
     var W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");

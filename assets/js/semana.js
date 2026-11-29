@@ -12,17 +12,15 @@
   var tabs = S.length > 1 ? '<div class="mvp-tabs" role="tablist" aria-label="Juegos">' + S.map(function (s, i) { return '<button type="button" role="tab" data-i="' + i + '">Juego ' + s.juego + "</button>"; }).join("") + "</div>" : "";
   sec.innerHTML = '<span class="eyebrow">MVP del juego</span><h2>La jugadora de la semana.</h2>' + tabs + '<div class="mvp" id="mvpBox"></div>';
   var box = document.getElementById("mvpBox");
-  var TITULO = { 2: "Dupla galáctica", 3: "Triplete galáctico" };
-  function grupo(s) { return [{ num: s.mvp, linea: s.linea }].concat((s.tambien || []).map(function (t) { return { num: t.mvp, linea: t.linea }; })); }
+  var PUESTO = ["1.º · MVP", "2.º", "3.º"];
   function galaxia(s) {
-    var g = grupo(s).filter(function (m) { return idx(m.num) >= 0; }); if (g.length < 2) return false;
-    var top = (s.podio || []).slice(0, 6), mx = Math.max.apply(null, top.map(function (t) { return t.ef; }).concat([1]));
+    var g = (s.podio || []).slice(0, 3).map(function (t, k) { return { num: t.num, ef: t.ef, linea: k === 0 ? s.linea : t.linea }; }).filter(function (m) { return idx(m.num) >= 0; }); if (g.length < 2) return false;
+    var mx = Math.max.apply(null, g.map(function (t) { return t.ef; }).concat([1]));
     box.classList.add("gx-on"); box.style.setProperty("--n", g.length);
-    box.innerHTML = '<div class="gx-stars" aria-hidden="true"></div><p class="mvp-tag gx-tag">' + CROWN + " " + (TITULO[g.length] || "Galácticas") + " · juego " + s.juego + (s.rival ? " · vs " + esc(s.rival) : "") + '</p>' +
-      '<div class="gx-row">' + g.map(function (m, k) { var p = J[idx(m.num)], l = m.linea; return '<div class="gx-p" style="--k:' + k + '"><div class="mvp-card"><i class="mvp-ring" aria-hidden="true"></i><span class="mvp-crown">' + CROWN + '</span><article class="card mvp-c" tabindex="0" data-i="' + idx(m.num) + '"></article></div>' +
-        '<h3 class="mvp-name"><em>' + esc(p.nombre) + "</em> " + esc(p.apellido) + '</h3><ul class="mvp-stats">' + [["Puntos", l.pts], ["Rebotes", l.reb], ["Asistencias", l.ast], ["Robadas", l.rec]].map(function (x, i) { return '<li><b data-to="' + x[1] + '">' + x[1] + "</b><span>" + x[0] + "</span></li>"; }).join("") + '</ul>' +
-        '<p class="mvp-ef"><b data-to="' + l.ef + '">' + l.ef + '</b> de eficiencia</p><a class="pill" href="#perfil-' + p.numero + '">Ver su perfil</a></div>'; }).join("") + '</div>' +
-      '<ol class="mvp-pod gx-pod">' + top.map(function (t, k) { var q = J[idx(t.num)]; return q ? '<li style="--k:' + k + ';--w:' + (t.ef / mx).toFixed(3) + '"><span>' + (k + 1) + '.º ' + esc(q.nombre) + '</span><i></i><b>' + t.ef + "</b></li>" : ""; }).join("") + '</ol>';
+    box.innerHTML = '<div class="gx-stars" aria-hidden="true"></div><p class="mvp-tag gx-tag">' + CROWN + " Triplete galáctico · juego " + s.juego + (s.rival ? " · vs " + esc(s.rival) : "") + '</p>' +
+      '<div class="gx-row">' + g.map(function (m, k) { var p = J[idx(m.num)], l = m.linea; return '<div class="gx-p' + (k === 0 ? " gx-1" : "") + '" style="--k:' + k + '"><span class="gx-rank">' + PUESTO[k] + '</span><div class="mvp-card"><i class="mvp-ring" aria-hidden="true"></i>' + (k === 0 ? '<span class="mvp-crown">' + CROWN + '</span>' : "") + '<article class="card mvp-c" tabindex="0" data-i="' + idx(m.num) + '"></article></div>' +
+        '<h3 class="mvp-name"><em>' + esc(p.nombre) + "</em> " + esc(p.apellido) + '</h3>' + (l ? '<ul class="mvp-stats">' + [["Puntos", l.pts], ["Rebotes", l.reb], ["Asistencias", l.ast], ["Robadas", l.rec]].map(function (x) { return '<li><b data-to="' + x[1] + '">' + x[1] + "</b><span>" + x[0] + "</span></li>"; }).join("") + '</ul>' : "") +
+        '<p class="mvp-ef"><b data-to="' + m.ef + '">' + m.ef + '</b> de eficiencia</p><a class="pill" href="#perfil-' + p.numero + '">Ver su perfil</a></div>'; }).join("") + '</div>';
     [].forEach.call(box.querySelectorAll(".mvp-c"), function (el) { var i = +el.dataset.i; kit.mount(el, J[i], i); });
     [].forEach.call(sec.querySelectorAll(".mvp-tabs button"), function (b) { b.setAttribute("aria-selected", +b.dataset.i === cur ? "true" : "false"); });
     box.classList.remove("go"); void box.offsetWidth; box.classList.add("go");
