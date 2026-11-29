@@ -77,6 +77,10 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 29/11/2026 · Podio en historias
+- Botón «Compartir podio» en la sección MVP (y opción en el perfil de la MVP): imagen 1080×1920 con las 3 primeras del podio (1.ª al centro). El marcador sale cuando el juego tiene `marcador` (primero el de Salvadoreñas) y `rival` en `window.SEMANAS`.
+- Las historias muestran el enlace de la página y adornos. Juego 7: línea de la 2.ª y 3.ª calculada con la diferencia de totales.
+
 ### 28/11/2026 (6) · Jugadora de la semana
 - Nueva sección «La jugadora de la semana» (MVP del juego por eficiencia) con su tarjeta, números del partido y podio top 3. Código: `assets/js/semana.js`, datos: `window.SEMANAS`. Primer MVP: Ruth Elías (juego 7: 16 pts, 3 reb, 3 ast, 3 rec, Ef 12). Los juegos anteriores no se pueden calcular (no hay tablas previas).
 

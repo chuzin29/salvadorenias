@@ -17,10 +17,11 @@
     var g = (s.podio || []).slice(0, 3).map(function (t, k) { return { num: t.num, ef: t.ef, linea: k === 0 ? s.linea : t.linea }; }).filter(function (m) { return idx(m.num) >= 0; }); if (g.length < 2) return false;
     var mx = Math.max.apply(null, g.map(function (t) { return t.ef; }).concat([1]));
     box.classList.add("gx-on"); box.style.setProperty("--n", g.length);
-    box.innerHTML = '<div class="gx-stars" aria-hidden="true"></div><p class="mvp-tag gx-tag">' + CROWN + " Triplete galáctico · juego " + s.juego + (s.rival ? " · vs " + esc(s.rival) : "") + '</p>' +
+    box.innerHTML = '<div class="gx-stars" aria-hidden="true"></div><p class="mvp-tag gx-tag">' + CROWN + " Triplete galáctico · juego " + s.juego + (s.rival ? " · vs " + esc(s.rival) : "") + (s.marcador ? " · " + esc(s.marcador) : "") + '</p>' +
       '<div class="gx-row">' + g.map(function (m, k) { var p = J[idx(m.num)], l = m.linea; return '<div class="gx-p' + (k === 0 ? " gx-1" : "") + '" style="--k:' + k + '"><span class="gx-rank">' + PUESTO[k] + '</span><div class="mvp-card"><i class="mvp-ring" aria-hidden="true"></i>' + (k === 0 ? '<span class="mvp-crown">' + CROWN + '</span>' : "") + '<article class="card mvp-c" tabindex="0" data-i="' + idx(m.num) + '"></article></div>' +
         '<h3 class="mvp-name"><em>' + esc(p.nombre) + "</em> " + esc(p.apellido) + '</h3>' + (l ? '<ul class="mvp-stats">' + [["Puntos", l.pts], ["Rebotes", l.reb], ["Asistencias", l.ast], ["Robadas", l.rec]].map(function (x) { return '<li><b data-to="' + x[1] + '">' + x[1] + "</b><span>" + x[0] + "</span></li>"; }).join("") + '</ul>' : "") +
-        '<p class="mvp-ef"><b data-to="' + m.ef + '">' + m.ef + '</b> de eficiencia</p><a class="pill" href="#perfil-' + p.numero + '">Ver su perfil</a></div>'; }).join("") + '</div>';
+        '<p class="mvp-ef"><b data-to="' + m.ef + '">' + m.ef + '</b> de eficiencia</p><a class="pill" href="#perfil-' + p.numero + '">Ver su perfil</a></div>'; }).join("") + '</div>' +
+      '<button type="button" class="pill gx-share" data-juego="' + s.juego + '"><img src="assets/instagram.png" alt="" width="20" height="20" style="border-radius:6px">Compartir podio</button>';
     [].forEach.call(box.querySelectorAll(".mvp-c"), function (el) { var i = +el.dataset.i; kit.mount(el, J[i], i); });
     [].forEach.call(sec.querySelectorAll(".mvp-tabs button"), function (b) { b.setAttribute("aria-selected", +b.dataset.i === cur ? "true" : "false"); });
     box.classList.remove("go"); void box.offsetWidth; box.classList.add("go");
