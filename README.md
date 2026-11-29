@@ -77,6 +77,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 29/11/2026 · Marcador del juego 7
+- Salvadoreñas 41 - 10 Fusalmo 16F (28/11/2026), tomado del box score de FESABAL.
+
 ### 29/11/2026 · Podio en historias
 - Botón «Compartir podio» en la sección MVP (y opción en el perfil de la MVP): imagen 1080×1920 con las 3 primeras del podio (1.ª al centro). El marcador sale cuando el juego tiene `marcador` (primero el de Salvadoreñas) y `rival` en `window.SEMANAS`.
 - Las historias muestran el enlace de la página y adornos. Juego 7: línea de la 2.ª y 3.ª calculada con la diferencia de totales.
