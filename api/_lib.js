@@ -7,7 +7,7 @@ function env() {
     admin: (process.env.ADMIN_EMAIL || "").trim().toLowerCase(),
     token: process.env.GITHUB_TOKEN || "",
     repo: process.env.GITHUB_REPO || "",
-    branch: process.env.GITHUB_BRANCH || "main",
+    branch: (process.env.GITHUB_BRANCH || "").trim(),
   };
 }
 
@@ -32,19 +32,29 @@ async function gh(path, opts) {
   const E = env();
   const r = await fetch(GH + "/repos/" + E.repo + path, Object.assign({}, opts, { headers: Object.assign({ Authorization: "Bearer " + E.token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "admin-panel" }, (opts && opts.headers) || {}) }));
   const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
-  if (!r.ok) throw new HttpError(r.status === 404 ? 404 : 502, "GitHub: " + ((j && j.message) || r.status));
+  if (!r.ok) throw new HttpError(r.status === 404 ? 404 : 502, "GitHub " + r.status + ": " + ((j && j.message) || "error") + " (" + E.repo + path.split("?")[0] + ")");
   return j;
+}
+
+/** Rama a usar: GITHUB_BRANCH si existe; si no, la rama principal del repo. También comprueba que el repo y el token sirvan. */
+async function rama() {
+  const E = env(); let j;
+  try { j = await gh(""); } catch (e) {
+    if (e.status === 404) throw new HttpError(404, "No encuentro el repositorio «" + E.repo + "» o el token no tiene acceso a él. Revisa GITHUB_REPO (formato dueño/nombre) y que el token incluya este repositorio.");
+    throw e;
+  }
+  return E.branch || j.default_branch || "main";
 }
 
 async function leerArchivo(path) {
   const E = env();
-  const j = await gh("/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(E.branch));
+  const j = await gh("/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(await rama()));
   return { sha: j.sha, texto: Buffer.from(j.content || "", "base64").toString("utf8") };
 }
 
 async function escribirArchivo(path, contenido, mensaje, sha) {
   const E = env();
-  const body = { message: mensaje, content: Buffer.isBuffer(contenido) ? contenido.toString("base64") : Buffer.from(contenido, "utf8").toString("base64"), branch: E.branch };
+  const body = { message: mensaje, content: Buffer.isBuffer(contenido) ? contenido.toString("base64") : Buffer.from(contenido, "utf8").toString("base64"), branch: await rama() };
   if (sha) body.sha = sha;
   return gh("/contents/" + path.split("/").map(encodeURIComponent).join("/"), { method: "PUT", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
 }
@@ -59,7 +69,7 @@ const RUTA_UNICA = "assets/js/jugadoras.js";
 const CAMPOS_MULTI = [["nombre", "Nombre"], ["corta", "Categoría corta"], ["temporada", "Temporada"], ["categoria", "Texto largo"]];
 const CAMPOS_UNICO = [["nombre", "Nombre"], ["lema", "Lema"], ["temporada", "Temporada"], ["categoria", "Texto largo"], ["instagram", "Instagram (enlace)"]];
 async function layout() {
-  try { const lista = await gh("/contents/assets/js/datos?ref=" + encodeURIComponent(env().branch)); return { tipo: "multi", lista }; }
+  try { const lista = await gh("/contents/assets/js/datos?ref=" + encodeURIComponent(await rama())); return { tipo: "multi", lista }; }
   catch (e) { if (e.status === 404) return { tipo: "unico" }; throw e; }
 }
 

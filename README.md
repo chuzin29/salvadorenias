@@ -99,3 +99,4 @@ python3 -m http.server 8000
 © 2026 chuzin29. Todos los derechos reservados (ver `LICENSE`). Aparece en el pie de la página y en las etiquetas meta. No quitarlo ni cambiarlo.
 - Compartir en historias: botón en el perfil de cada jugador/a que crea una imagen 1080×1920 de su tarjeta (`assets/js/historia.js`) y abre el menú de compartir del celular. Instagram no deja agregar el enlace desde una web: queda copiado y se pega con el sticker «Enlace».
 - Panel de admin en `/admin` con inicio de sesión de Google; guarda en GitHub (ver «Panel de admin»). Faltan configurar las variables en Vercel.
+- Botón «Donaciones» en el inicio (`assets/js/apoyo.js`): enlace de pago de Niu y pasos para registrarse con el código de referido.
