@@ -59,12 +59,12 @@
       c.textAlign = "center"; c.fillStyle = lead ? ON() : "#fff"; c.font = "800 50px " + UI; c.fillText(v == null ? "—" : String(Math.round(v * 100) / 100), x + bw / 2, sy + 64); c.fillStyle = lead ? ON() : hsl("--accent", 1, 10); c.font = "800 26px " + UI; c.fillText(q[1] + (lead ? " ★" : ""), x + bw / 2, sy + 100);
     });
   }
-  /* Corona con puntitas sobre un balón (dibujo de 100×112); alto = h */
+  /* Corona sencilla sobre un balón (dibujo de 100×112); alto = h */
   function corona(c, cx, y, h, color, lineas) {
     var k = h / 104; c.save(); c.translate(cx - 50 * k, y - 7 * k); c.scale(k, k); c.fillStyle = color;
-    [[13, 28], [30, 15], [50, 9], [70, 15], [87, 28]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 5, 0, 7); c.fill(); });
-    c.fill(new Path2D("M27 50L17 35L34 41L33 23L43 39L50 17L57 39L67 23L66 41L83 35L73 50Q50 43 27 50ZM27 53Q50 46 73 53L71 58Q50 52 29 58Z")); c.beginPath(); c.arc(50, 85, 26, 0, 7); c.fill();
-    c.shadowBlur = 0; c.strokeStyle = lineas; c.lineWidth = 2.6; c.lineCap = "round"; c.stroke(new Path2D("M24.5 79Q38 83 50 74T72.500 70M24.200 87Q50 93 75.800 84M41 61Q31 82 44 108M31 102Q50 91 68 104")); c.restore();
+    [[29, 18], [50, 10], [71, 18]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 5, 0, 7); c.fill(); });
+    c.fill(new Path2D("M35 37L30 22L42 28L50 15L58 28L70 22L65 37Q50 33 35 37Z")); c.translate(50, 76); c.scale(34 / 26, 34 / 26); c.translate(-50, -85); c.beginPath(); c.arc(50, 85, 26, 0, 7); c.fill();
+    c.shadowBlur = 0; c.strokeStyle = lineas; c.lineWidth = 2.2; c.lineCap = "round"; c.stroke(new Path2D("M24.5 79Q38 83 50 74T72.500 70M24.200 87Q50 93 75.800 84M41 61Q31 82 44 108M31 102Q50 91 68 104")); c.restore();
   }
   function distintivo(c, W, y, tx) {
     c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, y, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, y + 55); corona(c, mx0 + 52, y + 10, 62, ON(), hsl("--primary", 1, -4));

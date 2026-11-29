@@ -77,6 +77,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 29/11/2026 · Corona más sencilla
+- Corona de 3 puntas, más pequeña, y balón más grande.
+
 ### 29/11/2026 · Corona nueva
 - La corona de MVP (página e historias) ahora tiene puntitas redondas y va sobre un balón, en los colores del club.
 
