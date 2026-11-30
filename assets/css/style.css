@@ -592,3 +592,4 @@ html[data-theme="light"] h2 { color: hsl(var(--foreground)); }
 .gx-1 .mvp-card { margin-top: 42px; }
 @media (min-width: 860px) { .gx-row .gx-1 { max-width: 360px; } .gx-row .gx-p { max-width: 270px; } .gx-row .gx-p .mvp-card { width: 205px; } .gx-row .gx-1 .mvp-card { width: 330px; } .gx-1 .mvp-name { font-size: clamp(2.4rem, 4vw, 3.4rem); } .gx-1 .mvp-stats b { font-size: 1.9rem; } .gx-1 .mvp-ef b { font-size: 1.7rem; } .gx-row::before { top: 250px; } }
 @media (max-width: 859px) { .gx-1 .mvp-card { width: min(78vw, 320px); } .gx-1 .mvp-name { font-size: clamp(2.2rem, 10vw, 3.2rem); } }
+@media (min-width: 860px) { .gx-row { grid-template-columns: 1fr 1.4fr 1fr; gap: 32px; } .gx-row .gx-1 { max-width: none; } .gx-row .gx-p { max-width: none; } .gx-p .mvp-stats { gap: 5px; } .gx-p .mvp-stats li { padding: 10px 2px; } .gx-p .mvp-stats span { font-size: .64rem; } .gx-p .mvp-stats b { font-size: 1.35rem; } .gx-1 .mvp-stats b { font-size: 1.8rem; } }
