@@ -120,3 +120,5 @@ python3 -m http.server 8000
 - Compartir en historias: si la jugadora fue MVP, ofrece elegir tarjeta MVP (linea del juego) o tarjeta normal.
 
 - Triplete galactico: la seccion de MVP muestra siempre el top 3 del podio (1.o MVP al centro). Para ver puntos/rebotes/asistencias/robadas de la 2.a y 3.a, agrega `linea: { pts, reb, ast, rec }` a sus entradas del podio.
+
+- Perfil: seccion "Su juego se parece al de..." (parecido.js). En Fusalmo 14M solo jugadores NBA. Sin fotos de profesionales (no se descargan fotos de figuras publicas): iniciales sobre un balon.

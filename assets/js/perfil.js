@@ -58,6 +58,12 @@
     if (j.alt) f.push(["Estatura", j.alt + " cm"]);
     return '<section class="pf-sec pf-facts" style="--k:8">' + f.map(function (x) { return '<div><b>' + esc(x[1] == null ? "—" : x[1]) + "</b><span>" + x[0] + "</span></div>"; }).join("") + "</section>";
   }
+  function parecido(j) {
+    var P = window.PARECIDO && window.PARECIDO(j); if (!P) return "";
+    function ini(n) { return n.split(" ").map(function (w) { return w[0]; }).slice(0, 2).join(""); }
+    function card(liga, x) { return '<div class="pf-sim-c"><span class="pf-sim-av" aria-hidden="true"><svg viewBox="0 0 48 48" width="100%" height="100%"><circle cx="24" cy="24" r="23" fill="currentColor" opacity=".16"/><path d="M4 24h40M24 1v46M9 8c9 7 9 25 0 32M39 8c-9 7-9 25 0 32" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".4"/></svg><b>' + esc(ini(x.nombre)) + '</b></span><div class="pf-sim-t"><span class="pf-sim-l">' + liga + '</span><b class="pf-sim-n">' + esc(x.nombre) + '</b><span class="pf-bar"><i style="--w:' + (x.pct / 100).toFixed(3) + '"></i></span><em class="pf-sim-p">' + x.pct + '% de afinidad de estilo</em><p>' + (x.por.length ? "Se parecen en " + x.por.join(" y ") + "." : "Estilo de juego parecido.") + '</p></div></div>'; }
+    return '<section class="pf-sec pf-sim" style="--k:9"><h3>Su juego se parece al de…</h3><div class="pf-sim-g' + (P.wnba ? "" : " uno") + '">' + (P.wnba ? card("WNBA", P.wnba) : "") + card("NBA", P.nba) + '</div><p class="pf-note">Comparación de estilo con promedios aproximados, solo por diversión: no mide nivel.</p></section>';
+  }
   function chips(j) {
     var out = [];
     M.forEach(function (m) { var r = rank(j, m.k); if (r && r <= 2 && j.stats[m.k] > 0) out.push('<span class="pf-chip' + (r === 1 ? " top" : "") + '">' + ordinal(r) + " del equipo en " + m.t.toLowerCase() + "</span>"); });
@@ -71,7 +77,7 @@
       '<section class="pf-rings">' + M.slice(0, 4).map(function (m, i) { return ring(m, j, 5 + i); }).join("") + "</section>" +
       '<section class="pf-two"><div class="pf-sec pf-card-s" style="--k:6"><h3>Contra el promedio del equipo</h3>' + radar(j) + '<p class="pf-note"><span class="dot c"></span>' + esc(j.nombre) + ' <span class="dot t"></span>Promedio del equipo</p></div>' +
       '<div class="pf-sec pf-card-s" style="--k:7"><h3>Su lugar en el equipo</h3><ul class="pf-list">' + rows(j) + '</ul><p class="pf-note">Comparado con las ' + J.length + " jugadoras de la página.</p></div></section>" +
-      facts(j);
+      facts(j) + parecido(j);
     var c = $(".pf-card", body); kit.mount(c, j, cur); c.addEventListener("click", function () { c.classList.add("flipping"); c.classList.toggle("flip"); clearTimeout(c._ft); c._ft = setTimeout(function () { c.classList.remove("flipping"); }, 900); });
     $("#pfScroll").scrollTop = 0;
     pf.classList.remove("go"); void pf.offsetWidth; pf.classList.add("go");
