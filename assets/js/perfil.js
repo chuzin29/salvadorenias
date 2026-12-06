@@ -54,7 +54,7 @@
     if (e.mpj) f.push(["Minutos por juego", e.mpj]); if (e.tce != null) f.push(["Tiros de campo", fmt(e.tce) + "%"]);
     if (e.ast != null) f.push(["Asistencias", e.ast]); if (e.reb != null) f.push(["Rebotes", e.reb]); if (e.rec != null) f.push(["Recuperaciones", e.rec]); if (e.blq != null) f.push(["Bloqueos", e.blq]);
     if (e.tri != null) f.push(["Triples anotados", e.tri]); if (e.ef != null) f.push(["Eficiencia", e.ef]); if (e.pm != null) f.push(["+/- con ella en cancha", (e.pm > 0 ? "+" : "") + e.pm]);
-    if (e.per != null) f.push(["Pérdidas", e.per]);
+    if (e.per != null) f.push(["Juegos perdidos", e.per]);
     if (j.alt) f.push(["Estatura", j.alt + " cm"]);
     return '<section class="pf-sec pf-facts" style="--k:8">' + f.map(function (x) { return '<div><b>' + esc(x[1] == null ? "—" : x[1]) + "</b><span>" + x[0] + "</span></div>"; }).join("") + "</section>";
   }
