@@ -124,3 +124,5 @@ python3 -m http.server 8000
 - Perfil: seccion "Su juego se parece al de..." (parecido.js). En Fusalmo 14M solo jugadores NBA. Sin fotos de profesionales (no se descargan fotos de figuras publicas): iniciales sobre un balon.
 
 - Duos: ahora incluye tapones y "mejor duo por categoria" (anotacion, rebotes, pase, defensa). Fusalmo usa jugadores/jugadoras segun el equipo.
+
+- Juego 8 (Salvadoreñas 53-11 Santanecos 16F): estadisticas sumadas, MVP Ruth (Ef 22). TL% estimado con fracciones minimas.
