@@ -664,3 +664,5 @@ html[data-theme="light"] h2 { color: hsl(var(--foreground)); }
 .dd-cat li { display: grid; gap: 3px; padding: 14px; border-radius: 16px; background: hsl(var(--elevated)); border: 1px solid hsl(var(--line)); }
 .dd-cat span { font-size: .72rem; font-weight: 700; color: hsl(var(--primary)); } .dd-cat b { font-size: .98rem; line-height: 1.2; } .dd-cat i { font-style: normal; font-size: .78rem; color: hsl(var(--muted-foreground)); }
 @media (min-width: 860px) { .dd-cat { grid-template-columns: repeat(4, 1fr); } }
+
+.cursor { display: none !important; }
