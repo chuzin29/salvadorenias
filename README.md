@@ -128,3 +128,4 @@ python3 -m http.server 8000
 - Juego 8 (Salvadoreñas 53-11 Santanecos 16F): estadisticas sumadas, MVP Ruth (Ef 22). TL% estimado con fracciones minimas.
 - Rediseño aplicado: portada tipo baraja, cartas raras para las MVP, rail de secciones, entrada más rápida y puesto del equipo en las historias.
 - Agregados los juegos 1 al 6 (MVP y podio de cada uno).
+- Nueva sección 'Las MVP de la temporada' (podio de 5) y 'Arma tu quinteto' disponible en las tres páginas.
