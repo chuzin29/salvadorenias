@@ -69,13 +69,19 @@
   function distintivo(c, W, y, tx) {
     c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, y, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, y + 55); corona(c, mx0 + 52, y + 10, 62, ON(), hsl("--primary", 1, -4));
   }
+  /* Línea de datos para la historia: mejor puesto en el equipo */
+  function infoJ(j) {
+    var c = [["ppp", "en puntos"], ["rpp", "en rebotes"], ["app", "en asistencias"], ["rop", "en robos"]], best = null;
+    c.forEach(function (q) { var v = j.stats[q[0]]; if (!v) return; var r = 1 + J.filter(function (z) { return (z.stats[q[0]] || 0) > v; }).length; if (r <= 3 && (!best || r < best.r)) best = { r: r, t: q[1] }; });
+    return best ? (best.r === 1 ? "Líder " : best.r + ".ª ") + best.t + " del equipo" : "";
+  }
   function pie(c, W, y, sub) {
     /* enlace de la página */
     var web = (location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, ""), fz = 60;
     c.textAlign = "center"; c.font = "800 " + fz + "px " + UI; while (c.measureText(web).width > W - 180 && fz > 28) { fz -= 2; c.font = "800 " + fz + "px " + UI; }
     var lw = c.measureText(web).width + 80; rr(c, (W - lw) / 2, y + 58, lw, 92, 46); c.fillStyle = hsl("--accent", .22); c.fill(); c.lineWidth = 3; c.strokeStyle = hsl("--accent", 1, 10); c.stroke();
     c.fillStyle = "#fff"; c.textBaseline = "middle"; c.fillText(web, W / 2, y + 106); c.textBaseline = "alphabetic";
-    c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText(sub, W / 2, y + 192);
+    c.fillStyle = "rgba(255,255,255,.8)"; c.font = "500 36px " + UI; var ls = String(sub).split("\n"); ls.forEach(function (t, k) { c.fillText(t, W / 2, y + 192 + k * 46); }); var dy = (ls.length - 1) * 46;
     c.strokeStyle = hsl("--accent", 1, 10); c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round"; [0, 34].forEach(function (o) { c.globalAlpha = o ? .45 : 1; c.beginPath(); c.moveTo(W / 2 - 34, y + 240 + o); c.lineTo(W / 2, y + 272 + o); c.lineTo(W / 2 + 34, y + 240 + o); c.stroke(); }); c.globalAlpha = 1;
   }
   /* ---------- Adornos para los espacios vacíos ---------- */
@@ -96,7 +102,7 @@
     lema(c, W / 2, mvp ? 135 : 180, 96);
     [[130, 110, 30, .9], [215, 205, 15, .6], [945, 130, 34, .9], [865, 230, 16, .6], [55, 620, 18, .7], [1028, 900, 22, .7]].forEach(function (s) { estrella(c, s[0], s[1], s[2], s[3]); });
     balon(c, 115, Y + 1330, 62, .5); balon(c, 965, Y + 1330, 62, .5);
-    pie(c, W, Y + 1180, mvp && mvp.rival ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""));
+    pie(c, W, Y + 1180, mvp && mvp.rival ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : infoJ(j) || (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""));
     return cv;
   }
   /* ---------- Podio: las 3 MVP del juego, la número 1 al centro ---------- */
