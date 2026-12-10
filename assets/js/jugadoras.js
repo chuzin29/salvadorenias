@@ -46,6 +46,12 @@ window.JUGADORAS = [
    MVP = mayor eficiencia (Ef de FESABAL) del juego = Ef de la tabla nueva − Ef de la tabla anterior; desempate: más puntos del juego.
    Cada juego: { juego, rival (opcional), mvp: número, linea: {pts, reb, ast, rec, ef}, podio: [{num, ef}, ...] (top 3) }. */
 window.SEMANAS = [
+  { juego: 1, rival: "Capitalinos 503 16F", marcador: "22 - 17", mvp: 0, linea: { pts: 4, reb: 5, ast: 0, rec: 2, ef: 10 }, podio: [{ num: 0, ef: 10 }, { num: 22, ef: 3, linea: { pts: 4, reb: 5, ast: 0, rec: 3 } }, { num: 28, ef: 3, linea: { pts: 2, reb: 4, ast: 1, rec: 0 } }] },
+  { juego: 2, rival: "Masferrer 16F", marcador: "21 - 34", mvp: 22, linea: { pts: 4, reb: 5, ast: 0, rec: 4, ef: 4 }, podio: [{ num: 22, ef: 4 }, { num: 20, ef: 1, linea: { pts: 6, reb: 3, ast: 1, rec: 0 } }, { num: 17, ef: 1, linea: { pts: 1, reb: 2, ast: 0, rec: 1 } }] },
+  { juego: 3, rival: "Wonder BKB Academy 16F", marcador: "20 - 32", mvp: 0, linea: { pts: 11, reb: 2, ast: 0, rec: 3, ef: 13 }, podio: [{ num: 0, ef: 13 }, { num: 11, ef: 0, linea: { pts: 0, reb: 0, ast: 0, rec: 0 } }, { num: 17, ef: -1, linea: { pts: 0, reb: 3, ast: 0, rec: 0 } }] },
+  { juego: 4, rival: "Sivar Sports Academy 16F", marcador: "16 - 17", mvp: 33, linea: { pts: 2, reb: 1, ast: 1, rec: 0, ef: 4 }, podio: [{ num: 33, ef: 4 }, { num: 7, ef: 3, linea: { pts: 9, reb: 2, ast: 0, rec: 1 } }, { num: 0, ef: 2, linea: { pts: 3, reb: 3, ast: 0, rec: 4 } }] },
+  { juego: 5, rival: "Gorillaz 16F", marcador: "31 - 30", mvp: 20, linea: { pts: 12, reb: 4, ast: 2, rec: 5, ef: 18 }, podio: [{ num: 20, ef: 18 }, { num: 7, ef: 9, linea: { pts: 11, reb: 2, ast: 2, rec: 1 } }, { num: 14, ef: 5, linea: { pts: 5, reb: 1, ast: 0, rec: 3 } }] },
+  { juego: 6, rival: "Ravens San Julián 16F", marcador: "72 - 21", mvp: 28, linea: { pts: 19, reb: 3, ast: 2, rec: 6, ef: 26 }, podio: [{ num: 28, ef: 26 }, { num: 20, ef: 22, linea: { pts: 14, reb: 3, ast: 5, rec: 8 } }, { num: 7, ef: 21, linea: { pts: 17, reb: 3, ast: 3, rec: 3 } }] },
   { juego: 7, rival: "Fusalmo 16F", marcador: "41 - 10", mvp: 7, linea: { pts: 16, reb: 3, ast: 3, rec: 3, ef: 12 }, podio: [{ num: 7, ef: 12 }, { num: 22, ef: 11, linea: { pts: 13, reb: 2, ast: 2, rec: 4 } }, { num: 28, ef: 10, linea: { pts: 2, reb: 8, ast: 2, rec: 0 } }] },
   { juego: 8, rival: "Santanecos 16F", marcador: "53 - 11", mvp: 7, linea: { pts: 20, reb: 3, ast: 3, rec: 5, ef: 22 }, podio: [{ num: 7, ef: 22 }, { num: 22, ef: 15, linea: { pts: 13, reb: 4, ast: 5, rec: 5 } }, { num: 20, ef: 12, linea: { pts: 6, reb: 3, ast: 6, rec: 6 } }] }
 ];
