@@ -24,9 +24,11 @@
     var poly = function (j, cls) { return '<polygon class="' + cls + '" points="' + A.map(function (x, k) { return pt(k, Math.max(.03, x[1](j) / mx[k]), R).join(","); }).join(" ") + '"/>'; };
     document.getElementById("cmpRadar").innerHTML = g + poly(b, "rb") + poly(a, "ra");
     var fmt = function (v, d) { return d ? (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString() : Math.round(v) + ""; };
+    var wa = 0, wb = 0; A.forEach(function (x) { var va = x[1](a), vb = x[1](b); if (va > vb) wa++; else if (vb > va) wb++; });
+    var veredicto = wa === wb ? "Empate: las dos ganan " + wa + " de " + A.length + " categorías." : esc(wa > wb ? a.nombre : b.nombre) + " gana " + Math.max(wa, wb) + " de " + A.length + " categorías.";
     document.getElementById("cmpTab").innerHTML = '<div class="cmp-h"><span>' + esc(a.nombre) + '</span><span></span><span>' + esc(b.nombre) + '</span></div>' + A.map(function (x) {
       var va = x[1](a), vb = x[1](b); return '<div class="cmp-r"><b class="' + (va > vb ? "win a" : "") + '">' + fmt(va, x[2]) + '</b><span>' + x[0] + '</span><b class="' + (vb > va ? "win b" : "") + '">' + fmt(vb, x[2]) + "</b></div>";
-    }).join("");
+    }).join("") + '<p class="cmp-v">' + veredicto + "</p>";
   }
   document.getElementById("cmpA").addEventListener("change", draw); document.getElementById("cmpB").addEventListener("change", draw); draw();
 })();

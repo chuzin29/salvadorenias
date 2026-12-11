@@ -131,3 +131,4 @@ body { overflow-x: clip; }
 .cmp-h, .cmp-r { display: grid; grid-template-columns: 1fr 6.5rem 1fr; align-items: center; text-align: center; } .cmp-h { font-weight: 800; margin-bottom: .4rem; } .cmp-h span { overflow: hidden; text-overflow: ellipsis; }
 .cmp-r { padding: .5rem 0; border-top: 1px solid hsl(var(--line)); } .cmp-r span { font-size: .8rem; color: hsl(var(--muted-foreground)); } .cmp-r b { font-size: 1.15rem; font-variant-numeric: tabular-nums; color: hsl(var(--muted-foreground)); } .cmp-r b.win { color: hsl(var(--foreground)); } .cmp-r b.win.a { color: hsl(var(--primary)); } .cmp-r b.win.b { color: #e0831e; }
 @media (max-width: 760px) { .cmp-body { grid-template-columns: 1fr; } .cmp-pick > b { display: none; } }
+.cmp-v { margin: .9rem 0 0; padding: .6rem .9rem; text-align: center; border-radius: var(--r-md); background: hsl(var(--primary) / .1); border: 1px solid hsl(var(--primary) / .3); font-weight: 700; font-size: .92rem; }
