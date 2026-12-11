@@ -129,3 +129,4 @@ python3 -m http.server 8000
 - Rediseño aplicado: portada tipo baraja, cartas raras para las MVP, rail de secciones, entrada más rápida y puesto del equipo en las historias.
 - Agregados los juegos 1 al 6 (MVP y podio de cada uno).
 - Nueva sección 'Las MVP de la temporada' (podio de 5) y 'Arma tu quinteto' disponible en las tres páginas.
+- MVP de la temporada rediseñada: nota de impacto (eficiencia, aporte al equipo y reconocimientos), razones, barras de aporte y juego a juego.
