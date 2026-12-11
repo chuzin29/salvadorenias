@@ -97,3 +97,4 @@ body { overflow-x: clip; }
 
 /* Números y apellidos: el relleno degradado cubre todo el trazo (las cursivas se salían de la caja y se veían a medio llenar) */
 .x3d::after { top: -.2em; left: -.08em; padding: .2em .35em .2em .08em; }
+.tp-share { margin-top: 1rem; display: inline-flex; align-items: center; gap: .55rem; }

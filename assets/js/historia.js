@@ -22,6 +22,13 @@
     c.save(); c.translate(70, 1780); c.rotate(-Math.PI / 2); c.font = "italic 900 330px " + DISP; c.textAlign = "left"; c.lineWidth = 3; c.strokeStyle = "rgba(255,255,255,.12)"; c.strokeText(ap, 0, 0); c.restore();
     var r = c.createRadialGradient(W * .8, 330, 10, W * .8, 330, 760); r.addColorStop(0, hsl("--primary", .6)); r.addColorStop(1, hsl("--primary", 0)); c.fillStyle = r; c.fillRect(0, 0, W, H);
   }
+  /* Degradado cromado: plata para apellidos y números; en los colores del equipo para el número */
+  function cromo(c, y0, y1, plata) {
+    var g = c.createLinearGradient(0, y0, 0, y1);
+    if (plata || EQ.platino) { [[0, "#ffffff"], [.3, "#e6ecf0"], [.47, "#aab5bc"], [.53, "#6f7b83"], [.7, "#d4dce1"], [1, "#f6f8fa"]].forEach(function (t) { g.addColorStop(t[0], t[1]); }); }
+    else { [[0, 34], [.22, 16], [.45, 0], [.52, -26], [.64, -8], [.84, 18], [1, 36]].forEach(function (t) { g.addColorStop(t[0], hsl("--accent", 1, t[1])); }); }
+    return g;
+  }
   /* Tarjeta de 880×1180. Con sinStats (podio) el nombre baja y no se dibujan las estadísticas. */
   function tarjeta(c, j, ph, logo, X, Y, sinStats, mvp) {
     var CW = 880, CH = 1180, full = j.modo === "foto", ap = j.apellido.toUpperCase(), num = j.numero != null ? "#" + j.numero : "";
@@ -45,11 +52,11 @@
     c.font = "600 26px " + UI; if (c.letterSpacing !== undefined) c.letterSpacing = "4px"; c.fillStyle = hsl("--accent", 1, 12); c.fillText((EQ.corta || "").toUpperCase(), X + CW - 46, Y + 136); if (c.letterSpacing !== undefined) c.letterSpacing = "0px";
     /* nombre y número */
     c.textAlign = "left"; var by = Y + CH - (sinStats ? 320 : 470);
-    if (num) { c.font = "italic 900 300px " + DISP; var ng = c.createLinearGradient(0, by - 250, 0, by); if (EQ.platino) { ng.addColorStop(0, "#ffffff"); ng.addColorStop(.42, "#dddee8"); ng.addColorStop(.55, "#8c989e"); ng.addColorStop(1, "#eeeef5"); } else { ng.addColorStop(0, hsl("--accent", 1, 16)); ng.addColorStop(1, hsl("--accent", 1, -10)); } c.save(); c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 30; c.lineWidth = 9; c.strokeStyle = "rgba(255,255,255,.95)"; c.strokeText(num, X + 52, by); c.fillStyle = ng; c.fillText(num, X + 52, by); c.restore(); }
+    if (num) { c.font = "italic 900 300px " + DISP; var ng = cromo(c, by - 250, by); c.save(); c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 30; c.lineWidth = 9; c.strokeStyle = "rgba(255,255,255,.95)"; c.strokeText(num, X + 52, by); c.fillStyle = ng; c.fillText(num, X + 52, by); c.restore(); }
     if (j.rol) { c.font = "800 30px " + UI; var rw = c.measureText(j.rol.toUpperCase()).width + 44, rx = X + CW - 52 - rw; rr(c, rx, by - 86, rw, 54, 27); c.fillStyle = hsl("--accent", 1, -4); c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(j.rol.toUpperCase(), rx + rw / 2, by - 48); c.textAlign = "left"; }
     c.fillStyle = "#fff"; c.font = "italic 600 90px Georgia,'Times New Roman',serif"; c.fillText(j.nombre, X + 52, by + 104);
     var fz = 176; c.font = "italic 900 " + fz + "px " + DISP; while (c.measureText(ap).width > CW - 104 && fz > 60) { fz -= 6; c.font = "italic 900 " + fz + "px " + DISP; }
-    c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 36; c.fillText(ap, X + 52, by + 104 + fz * .86); c.restore();
+    var yb = by + 104 + fz * .86; c.save(); c.shadowColor = hsl("--primary", .9); c.shadowBlur = 36; c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = "rgba(0,0,0,.45)"; c.strokeText(ap, X + 52, yb); c.fillStyle = cromo(c, yb - fz * .78, yb, true); c.fillText(ap, X + 52, yb); c.restore();
     if (sinStats) return;
     /* estadísticas */
     var st = mvp ? [["pts", "PTS"], ["reb", "REB"], ["ast", "AST"], ["rec", "ROB"], ["ef", "EF"]] : [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"]], bw = (CW - 104 - 4 * 14) / 5, sy = Y + CH - 156;
@@ -91,15 +98,15 @@
   function dato(c, x, y, arriba, grande, abajo) { rr(c, x - 125, y, 250, 220, 30); c.fillStyle = "rgba(3,8,14,.6)"; c.fill(); c.lineWidth = 3; c.strokeStyle = hsl("--accent", .7); c.stroke(); c.textAlign = "center"; c.fillStyle = hsl("--accent", 1, 12); c.font = "800 26px " + UI; c.fillText(arriba, x, y + 48, 226); c.fillStyle = "#fff"; c.font = "italic 900 110px " + DISP; c.fillText(grande, x, y + 148, 226); c.font = "700 24px " + UI; c.fillText(abajo, x, y + 190, 226); }
   function lienzo() { var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; return cv; }
   function foto(j) { return img(j.modo === "foto" ? j.accion : (j.accion || j.foto)); }
-  async function dibujar(j, esMvp) {
+  async function dibujar(j, esMvp, temp) {
     try { await document.fonts.load("80px 'Great Vibes'"); await document.fonts.ready; } catch (e) {}
     var cv = lienzo(), c = cv.getContext("2d"), W = cv.width, H = cv.height;
     var ph = await foto(j), logo = await img("assets/logo.png");
-    var mvp = esMvp ? ultimoMvp(j) : null, Y = mvp ? 330 : 270;
+    var mvp = esMvp ? ultimoMvp(j) : null, Y = (mvp || temp) ? 330 : 270;
     fondo(c, W, H, j.apellido.toUpperCase());
     tarjeta(c, j, ph, logo, 100, Y, false, mvp);
-    if (mvp) distintivo(c, W, 190, "MVP · JUEGO " + mvp.juego);
-    lema(c, W / 2, mvp ? 135 : 180, 96);
+    if (mvp) distintivo(c, W, 190, "MVP · JUEGO " + mvp.juego); else if (temp) distintivo(c, W, 190, temp.badge);
+    lema(c, W / 2, (mvp || temp) ? 135 : 180, 96);
     [[130, 110, 30, .9], [215, 205, 15, .6], [945, 130, 34, .9], [865, 230, 16, .6], [55, 620, 18, .7], [1028, 900, 22, .7]].forEach(function (s) { estrella(c, s[0], s[1], s[2], s[3]); });
     balon(c, 115, Y + 1330, 62, .5); balon(c, 965, Y + 1330, 62, .5);
     pie(c, W, Y + 1180, mvp && mvp.rival ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : infoJ(j) || (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""));
@@ -172,20 +179,21 @@
   });
   function guia(link) { document.getElementById("hgUrl").value = link; document.getElementById("hgCopy").textContent = "Copiar"; hg.hidden = false; }
   var hs = document.createElement("div"); hs.className = "hg"; hs.hidden = true; hs.setAttribute("role", "dialog"); hs.setAttribute("aria-modal", "true"); hs.setAttribute("aria-label", "Elegir tarjeta");
-  hs.innerHTML = '<div class="hg-box"><h3>¿Qué tarjeta quieres compartir?</h3><div style="display:grid;gap:10px"><button class="hg-ok" id="hsMvp" type="button"></button><button class="hg-ok" id="hsPod" type="button"></button><button class="hg-ok" id="hsNorm" type="button" style="opacity:.85">Tarjeta normal con estadísticas</button></div></div>';
+  hs.innerHTML = '<div class="hg-box"><h3>¿Qué tarjeta quieres compartir?</h3><div style="display:grid;gap:10px"><button class="hg-ok" id="hsMvp" type="button"></button><button class="hg-ok" id="hsTemp" type="button"></button><button class="hg-ok" id="hsPod" type="button"></button><button class="hg-ok" id="hsNorm" type="button" style="opacity:.85">Tarjeta normal con estadísticas</button></div></div>';
   document.body.appendChild(hs);
   hs.addEventListener("click", function (e) { if (e.target === hs) hs.hidden = true; });
   addEventListener("keydown", function (e) { if (e.key === "Escape") hs.hidden = true; });
   var busy = false;
   btn.addEventListener("click", function () {
     var j = actual(), m = j && ultimoMvp(j); if (!j || busy) return;
-    if (!m) return compartir(j, false);
-    document.getElementById("hsMvp").textContent = "MVP del juego " + m.juego + " (" + m.linea.pts + " pts, Ef " + m.linea.ef + ")";
+    var tp = j && datosTemp(j);
+    if (!m && !tp) return compartir(j, false);
+    var mb = document.getElementById("hsMvp"); mb.hidden = !m; if (m) mb.textContent = "MVP del juego " + m.juego + " (" + m.linea.pts + " pts, Ef " + m.linea.ef + ")";
     hs.hidden = false;
-    document.getElementById("hsMvp").onclick = function () { hs.hidden = true; compartir(j, true); };
-    var s = (window.SEMANAS || []).filter(function (x) { return x.juego === m.juego; })[0], pb = document.getElementById("hsPod"), n = podioDe(s).length;
-    pb.hidden = n < 2; pb.textContent = nombrePodio(n) + " en podio";
-    pb.onclick = function () { hs.hidden = true; compartirPodio(s); };
+    mb.onclick = function () { hs.hidden = true; compartir(j, true); };
+    var tb = document.getElementById("hsTemp"); tb.hidden = !tp; if (tp) { tb.textContent = tp.badge.charAt(0) + tp.badge.slice(1).toLowerCase() + " (" + tp.score + "/100)"; tb.onclick = function () { hs.hidden = true; compartirTemp(j, tp); }; }
+    var pb = document.getElementById("hsPod"), s = m && (window.SEMANAS || []).filter(function (x) { return x.juego === m.juego; })[0], n = s ? podioDe(s).length : 0;
+    pb.hidden = n < 2; if (n >= 2) { pb.textContent = nombrePodio(n) + " en podio"; pb.onclick = function () { hs.hidden = true; compartirPodio(s); }; }
     document.getElementById("hsNorm").onclick = function () { hs.hidden = true; compartir(j, false); };
   });
   async function enviar(link, name, crear, say) {
@@ -208,6 +216,23 @@
     var link = location.origin + location.pathname + (EQ.id ? "?e=" + EQ.id : "") + "#mvp";
     return enviar(link, "podio-juego-" + s.juego + ".png", function () { return dibujarPodio(s); }, say || aviso);
   }
+  /* MVP de la temporada (datos que publica temporada.js) */
+  function datosTemp(j) {
+    var T = window.TEMPORADA; if (!T || !T.P) return null;
+    var k = T.P.findIndex(function (p) { return p.j === j; }); if (k < 0) return null;
+    var p = T.P[k], G = EQ.genero !== "m";
+    return { n: k + 1, score: p.score, badge: k === 0 ? (G ? "MVP DE LA TEMPORADA" : "MVP DE LA TEMPORADA") : "TOP " + (k + 1) + " DE LA TEMPORADA", sub: "Nota de impacto " + p.score + " / 100" + (p.motivos && p.motivos[0] ? "\n" + p.motivos[0] : "") };
+  }
+  function compartirTemp(j, tp) {
+    var name = "tarjeta-temporada-" + (j.nombre + "-" + j.apellido).toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".png";
+    return enviar(location.origin + location.pathname + (EQ.id ? "?e=" + EQ.id : "") + "#temporada", name, function () { return dibujar(j, false, tp); }, aviso);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".tp-share"); if (!b) return;
+    var T = window.TEMPORADA, j = T && T.P && T.P[0] && T.P[0].j, tp = j && datosTemp(j); if (!tp) return;
+    var txt = b.innerHTML;
+    compartirTemp(j, tp).then(function () {}, function () {}); 
+  });
   /* Botón de la sección MVP (semana.js) */
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".gx-share"); if (!b) return;

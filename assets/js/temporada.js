@@ -58,6 +58,7 @@
   var bars = [["pts", "Puntos"], ["reb", "Rebotes"], ["ast", "Asistencias"], ["rec", "Robos"]];
   var maxSh = Math.max.apply(null, bars.map(function (b) { return top.sh[b[0]]; }).concat([.01]));
 
+  window.TEMPORADA = { P: P.map(function (p) { return { j: p.j, i: p.i, score: p.score, motivos: motivos(p) }; }) };
   var sec = document.createElement("section"); sec.id = "temporada"; sec.className = "wrap block tp";
   sec.innerHTML = '<span class="eyebrow">Hasta ahora</span><h2>' + (G ? "La MVP de la temporada." : "El MVP de la temporada.") + '</h2>' +
     '<p class="tp-lead">No gana quien más veces salió en la foto: se mide cuánto rinde (eficiencia), cuánto aporta al equipo y cuántas veces fue ' + (G ? "la mejor" : "el mejor") + ' de un juego.</p>' +
@@ -65,7 +66,7 @@
     '<div class="tp-info"><p class="tp-tag">Líder de la temporada</p><h3 class="tp-name"><em>' + esc(top.j.nombre) + "</em> " + esc(top.j.apellido) + '</h3>' +
     '<div class="tp-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="' + RING.toFixed(1) + '" stroke-dashoffset="' + RING.toFixed(1) + '" data-off="' + (RING * (1 - top.score / 100)).toFixed(1) + '"/></svg><b data-to="' + top.score + '">' + top.score + '</b><small>de 100</small></div>' +
     '<ul class="tp-why">' + motivos(top).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' +
-    '<div class="tp-bars">' + bars.map(function (b, k) { var v = top.sh[b[0]]; return '<div class="tp-bar" style="--k:' + k + ';--w:' + (v / maxSh).toFixed(3) + '"><span>' + b[1] + '</span><i><u></u></i><b>' + Math.round(v * 100) + ' %</b></div>'; }).join("") + '</div><p class="tp-cap">Porcentaje de lo que hace todo el equipo.</p>' + dots(top) + '</div></div>' +
+    '<div class="tp-bars">' + bars.map(function (b, k) { var v = top.sh[b[0]]; return '<div class="tp-bar" style="--k:' + k + ';--w:' + (v / maxSh).toFixed(3) + '"><span>' + b[1] + '</span><i><u></u></i><b>' + Math.round(v * 100) + ' %</b></div>'; }).join("") + '</div><p class="tp-cap">Porcentaje de lo que hace todo el equipo.</p>' + dots(top) + '<button type="button" class="pill tp-share"><img src="assets/instagram.png" alt="" width="20" height="20" style="border-radius:6px">Compartir como MVP de la temporada</button></div></div>' +
     '<ol class="tp-list">' + P.slice(1).map(function (p, k) {
       return '<li class="tp-row" style="--k:' + k + ';--w:' + (p.score / 100).toFixed(3) + '"><a href="#perfil-' + esc(key(p)) + '"><span class="tp-pos">' + (k + 2) + '</span><span class="tp-av">' + face(p.j) + '</span>' +
         '<span class="tp-who"><b>' + esc(p.j.nombre) + " " + esc(p.j.apellido) + '</b><span class="tp-meter"><i></i></span>' + dots(p) + '</span>' +
