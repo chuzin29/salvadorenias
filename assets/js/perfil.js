@@ -77,7 +77,7 @@
       '<section class="pf-rings">' + M.slice(0, 4).map(function (m, i) { return ring(m, j, 5 + i); }).join("") + "</section>" +
       '<section class="pf-two"><div class="pf-sec pf-card-s" style="--k:6"><h3>Contra el promedio del equipo</h3>' + radar(j) + '<p class="pf-note"><span class="dot c"></span>' + esc(j.nombre) + ' <span class="dot t"></span>Promedio del equipo</p></div>' +
       '<div class="pf-sec pf-card-s" style="--k:7"><h3>Su lugar en el equipo</h3><ul class="pf-list">' + rows(j) + '</ul><p class="pf-note">Comparado con las ' + J.length + " jugadoras de la página.</p></div></section>" +
-      facts(j) + parecido(j);
+      facts(j) + (window.LOGROS ? window.LOGROS(j) : "") + parecido(j);
     var c = $(".pf-card", body); kit.mount(c, j, cur); c.addEventListener("click", function () { c.classList.add("flipping"); c.classList.toggle("flip"); clearTimeout(c._ft); c._ft = setTimeout(function () { c.classList.remove("flipping"); }, 900); });
     $("#pfScroll").scrollTop = 0;
     pf.classList.remove("go"); void pf.offsetWidth; pf.classList.add("go");

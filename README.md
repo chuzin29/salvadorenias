@@ -132,3 +132,4 @@ python3 -m http.server 8000
 - MVP de la temporada rediseñada: nota de impacto (eficiencia, aporte al equipo y reconocimientos), razones, barras de aporte y juego a juego.
 - Compartir como MVP de la temporada (botón en la sección y opción al compartir tarjeta) e imágenes para historias con números y apellidos cromados.
 - Calendario con próximo juego, cuenta regresiva, récord y resultados.
+- Nuevos: comparador frente a frente (gráfica de radar) y logros en el perfil de cada jugador.
