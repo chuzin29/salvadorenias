@@ -55,3 +55,16 @@ window.SEMANAS = [
   { juego: 7, rival: "Fusalmo 16F", marcador: "41 - 10", mvp: 7, linea: { pts: 16, reb: 3, ast: 3, rec: 3, ef: 12 }, podio: [{ num: 7, ef: 12 }, { num: 22, ef: 11, linea: { pts: 13, reb: 2, ast: 2, rec: 4 } }, { num: 28, ef: 10, linea: { pts: 2, reb: 8, ast: 2, rec: 0 } }] },
   { juego: 8, rival: "Santanecos 16F", marcador: "53 - 11", mvp: 7, linea: { pts: 20, reb: 3, ast: 3, rec: 5, ef: 22 }, podio: [{ num: 7, ef: 22 }, { num: 22, ef: 15, linea: { pts: 13, reb: 4, ast: 5, rec: 5 } }, { num: 20, ef: 12, linea: { pts: 6, reb: 3, ast: 6, rec: 6 } }] }
 ];
+
+/* Calendario del Clausura. Los puntos van siempre "nosotras primero". */
+window.CALENDARIO = [
+  { juego: 1, fecha: "2026-10-11", rival: "Capitalinos 503", a: 22, b: 17 },
+  { juego: 2, fecha: "2026-10-17", rival: "Masferrer", a: 21, b: 34, local: true },
+  { juego: 3, fecha: "2026-10-25", rival: "Wonder BKB Academy", a: 20, b: 32 },
+  { juego: 4, fecha: "2026-11-07", rival: "Sivar Sports Academy", a: 16, b: 17, local: true },
+  { juego: 5, fecha: "2026-11-15", rival: "Gorillaz", a: 31, b: 30, local: true },
+  { juego: 6, fecha: "2026-11-22", rival: "Ravens San Julián", a: 72, b: 21 },
+  { juego: 7, fecha: "2026-11-28", rival: "Fusalmo", a: 41, b: 10, local: true },
+  { juego: 8, fecha: "2026-12-06", rival: "Santanecos", a: 53, b: 11 },
+  { juego: 9, fecha: "2026-12-12", hora: "09:15", rival: "Santa Tecla Imdels", sede: "Gim. Nac. Adolfo Pineda 2", local: true }
+];
