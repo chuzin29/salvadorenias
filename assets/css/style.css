@@ -164,7 +164,7 @@ html[data-theme="dark"] .stretch { --sb-low: rgba(0,0,0,.3); --sb-thread: hsl(32
   background-image: linear-gradient(180deg, #ffffff 0%, #e8dde1 42%, #8c989e 52%, #f5eef0 100%); background-size: 100% 100%; }
 .ln { font-size: 15cqw; }
 .bign { font-size: 31cqw; font-weight: 900; margin: 1.6cqw 3cqw 0 0; -webkit-text-stroke: .7cqw #f8e9f0; }
-.bign::after { background-image: linear-gradient(160deg, #ff82c4 0%, #cc2579 38%, #7e0f44 70%, #580a2e 100%); }
+.bign::after { background-image: linear-gradient(180deg, #fff5fa 0%, #ffa6d4 20%, #e53a8d 42%, #6e0c3d 51%, #b8216d 63%, #ff8cc6 84%, #ffeaf5 100%); }
 .role { position: absolute; right: 5cqw; bottom: 17cqw; width: 54cqw; display: flex; flex-direction: column; align-items: center; gap: .6cqw; transform: translate3d(calc(var(--px, 0) * 3cqw), calc(var(--py, 0) * 2cqw), 0); }
 .role > i { display: block; width: 100%; height: .35cqw; background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); }
 .role b { font-size: 3.9cqw; font-weight: 500; letter-spacing: .6em; text-transform: uppercase; color: #fff; padding-left: .6em; }
