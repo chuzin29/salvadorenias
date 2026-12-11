@@ -94,3 +94,6 @@ body { overflow-x: clip; }
   .tp:not(.in) .tp-bar u, .tp:not(.in) .tp-meter i { transform: scaleX(0); } .tp .tp-bar u, .tp .tp-meter i { transition: transform 1s var(--ease) calc(var(--k) * .12s + .3s); }
   .tp:not(.in) .tp-row { opacity: 0; transform: translateY(18px); } .tp .tp-row { transition: opacity .6s calc(var(--k) * .1s + .5s), transform .7s var(--spring) calc(var(--k) * .1s + .5s); }
 }
+
+/* Números y apellidos: el relleno degradado cubre todo el trazo (las cursivas se salían de la caja y se veían a medio llenar) */
+.x3d::after { top: -.2em; left: -.08em; padding: .2em .35em .2em .08em; }
