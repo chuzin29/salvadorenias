@@ -133,3 +133,4 @@ python3 -m http.server 8000
 - Compartir como MVP de la temporada (botón en la sección y opción al compartir tarjeta) e imágenes para historias con números y apellidos cromados.
 - Calendario con próximo juego, cuenta regresiva, récord y resultados.
 - Nuevos: comparador frente a frente (gráfica de radar) y logros en el perfil de cada jugador.
+- Juego 9 (Salvadoreñas 46-23 Santa Tecla, 12 dic): MVP Isabella #22 (Ef 12); estadísticas, frases y calendario actualizados. TL% sin cambio (FESABAL no publica intentos).
