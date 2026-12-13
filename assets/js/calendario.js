@@ -8,11 +8,12 @@
   var fecha = function (g) { var p = g.fecha.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); };
   var corta = function (g) { var d = fecha(g); return d.getDate() + " " + MES[d.getMonth()]; };
   var ini = function (n) { return n.split(/\s+/).filter(function (w) { return w.length > 2; }).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase() || n[0]; };
+  var W = function (g) { return g.def != null ? g.def : g.a > g.b; };
   var hechos = C.filter(function (g) { return g.a != null; }), prox = C.filter(function (g) { return g.a == null; })[0];
-  var gan = hechos.filter(function (g) { return g.a > g.b; }).length, per = hechos.length - gan;
+  var gan = hechos.filter(W).length, per = hechos.length - gan;
   var pf = hechos.reduce(function (s, g) { return s + g.a; }, 0), pc = hechos.reduce(function (s, g) { return s + g.b; }, 0);
-  var racha = 0; for (var i = hechos.length - 1; i >= 0 && hechos[i].a > hechos[i].b === (hechos[hechos.length - 1].a > hechos[hechos.length - 1].b); i--) racha++;
-  var ult = hechos[hechos.length - 1], rachaT = ult ? (ult.a > ult.b ? racha + (racha === 1 ? " victoria seguida" : " victorias seguidas") : racha + (racha === 1 ? " derrota seguida" : " derrotas seguidas")) : "";
+  var racha = 0; for (var i = hechos.length - 1; i >= 0 && W(hechos[i]) === W(hechos[hechos.length - 1]); i--) racha++;
+  var ult = hechos[hechos.length - 1], rachaT = ult ? (W(ult) ? racha + (racha === 1 ? " victoria seguida" : " victorias seguidas") : racha + (racha === 1 ? " derrota seguida" : " derrotas seguidas")) : "";
   var sec = document.createElement("section"); sec.id = "calendario"; sec.className = "wrap block cal";
   var nxt = "";
   if (prox) {
@@ -24,8 +25,8 @@
   sec.innerHTML = '<span class="eyebrow">Clausura 2026</span><h2>Calendario y resultados.</h2>' +
     '<div class="cal-top"><div class="cal-rec"><b>' + gan + '</b><span>ganados</span><b>' + per + '</b><span>perdidos</span></div><p class="cal-sub">' + pf + ' puntos a favor, ' + pc + ' en contra' + (rachaT ? " · " + rachaT : "") + '</p></div>' +
     '<div class="cal-grid">' + nxt + '<ol class="cal-list">' + hechos.slice().reverse().map(function (g, k) {
-      var w = g.a > g.b;
-      return '<li class="' + (w ? "w" : "l") + '" style="--k:' + k + '"><span class="cal-r">' + (w ? "G" : "P") + '</span><span class="cal-fe"><b>Juego ' + g.juego + '</b><small>' + corta(g) + '</small></span><span class="cal-ri">' + esc(g.rival) + '</span><span class="cal-sc">' + g.a + " - " + g.b + '</span></li>';
+      var w = W(g);
+      return '<li class="' + (w ? "w" : "l") + '" style="--k:' + k + '"><span class="cal-r">' + (w ? "G" : "P") + '</span><span class="cal-fe"><b>Juego ' + g.juego + '</b><small>' + corta(g) + '</small></span><span class="cal-ri">' + esc(g.rival) + '</span><span class="cal-sc">' + g.a + " - " + g.b + (g.def != null ? '<small style="display:block;font-size:.62em;opacity:.7">por default</small>' : '') + '</span></li>';
     }).join("") + '</ol></div>';
   anchor.parentNode.insertBefore(sec, anchor);
   if (!prox) return;

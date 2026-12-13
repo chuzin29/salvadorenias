@@ -60,7 +60,7 @@ window.SEMANAS = [
 /* Calendario del Clausura. Los puntos van siempre "nosotras primero". */
 window.CALENDARIO = [
   { juego: 1, fecha: "2026-10-11", rival: "Capitalinos 503", a: 22, b: 17 },
-  { juego: 2, fecha: "2026-10-17", rival: "Masferrer", a: 21, b: 34, local: true },
+  { juego: 2, fecha: "2026-10-17", rival: "Masferrer", a: 21, b: 34, def: true, local: true },
   { juego: 3, fecha: "2026-10-25", rival: "Wonder BKB Academy", a: 20, b: 32 },
   { juego: 4, fecha: "2026-11-07", rival: "Sivar Sports Academy", a: 16, b: 17, local: true },
   { juego: 5, fecha: "2026-11-15", rival: "Gorillaz", a: 31, b: 30, local: true },
